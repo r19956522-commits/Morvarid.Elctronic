@@ -2,1167 +2,157 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>جزوه ماشین‌های الکتریکی ۱ - فصل سوم | محمدرسول یزدیان</title>
+<title>سازنده و اعتبارسنج HEX برای Proteus</title>
 <style>
-  :root{
-    --primary:#0d47a1;
-    --primary2:#1565c0;
-    --accent:#c2185b;
-    --green:#1b5e20;
-    --green2:#2e7d32;
-    --orange:#ef6c00;
-    --purple:#6a1b9a;
-    --bg:#eef2f8;
-    --card:#ffffff;
-    --border:#cfd8dc;
-    --text:#17202a;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:"Vazirmatn","Segoe UI",Tahoma,Arial,sans-serif;
-    line-height:2;
-    font-size:16px;
-  }
-  .toolbar{
-    max-width:1100px;
-    margin:18px auto 0;
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-    justify-content:center;
-  }
-  .toolbar button{
-    border:0;
-    border-radius:12px;
-    padding:12px 20px;
-    font-family:inherit;
-    font-size:15px;
-    cursor:pointer;
-    color:#fff;
-    background:linear-gradient(135deg,#0d47a1,#1976d2);
-    box-shadow:0 6px 16px rgba(13,71,161,.25);
-    transition:.2s;
-  }
-  .toolbar button:hover{transform:translateY(-2px);}
-  .toolbar button:nth-child(2){
-    background:linear-gradient(135deg,#2e7d32,#43a047);
-  }
-  .page{
-    max-width:1100px;
-    margin:20px auto 40px;
-    background:var(--card);
-    padding:32px;
-    border-radius:22px;
-    box-shadow:0 18px 50px rgba(15,23,42,.12);
-  }
-  .cover{
-    text-align:center;
-    border:4px double var(--primary);
-    border-radius:20px;
-    padding:34px 22px;
-    background:
-      radial-gradient(circle at top left,rgba(13,71,161,.10),transparent 35%),
-      radial-gradient(circle at bottom right,rgba(194,24,91,.10),transparent 35%),
-      linear-gradient(180deg,#ffffff,#f5f9ff);
-    margin-bottom:28px;
-  }
-  .bismillah{
-    font-size:1.6rem;
-    font-weight:800;
-    color:var(--primary);
-    margin-bottom:8px;
-  }
-  .cover h1{
-    font-size:2rem;
-    margin:10px 0;
-    color:#0b2e59;
-  }
-  .cover h2{
-    font-size:1.2rem;
-    margin:6px 0 18px;
-    color:var(--accent);
-    font-weight:700;
-  }
-  .meta{
-    display:inline-block;
-    text-align:right;
-    background:#fff;
-    border:1px solid #dbe6f3;
-    border-radius:14px;
-    padding:14px 22px;
-    margin:10px auto;
-    color:#263238;
-    box-shadow:0 8px 20px rgba(13,71,161,.06);
-  }
-  .note{
-    background:#fff8e1;
-    border-right:7px solid #ffc107;
-    border-radius:14px;
-    padding:14px 18px;
-    margin:18px 0;
-    color:#5d4037;
-  }
-  .note strong{color:#e65100;}
-  h2.section{
-    color:var(--primary);
-    border-bottom:3px solid #e3f2fd;
-    padding-bottom:8px;
-    margin-top:38px;
-    font-size:1.55rem;
-  }
-  h3{
-    color:#0b3d91;
-    margin:22px 0 8px;
-    font-size:1.2rem;
-  }
-  h4{color:var(--accent);margin:16px 0 6px;}
-  p{margin:8px 0;}
-  ul,ol{padding-right:22px;}
-  li{margin:6px 0;}
-  
-  /* استایل فرمول‌ها */
-  .formula{
-    direction:ltr;
-    text-align:center;
-    background:#f3e5f5;
-    border:1px dashed #8e24aa;
-    border-radius:12px;
-    padding:12px 14px;
-    margin:14px 0;
-    font-family:"Cambria Math","Times New Roman",serif;
-    font-size:1.16rem;
-    color:#4a148c;
-    overflow-x:auto;
-  }
-  .formula.big{font-size:1.3rem;font-weight:700;}
-  
-  /* کادر سوال */
-  .qbox{
-    background:#e3f2fd;
-    border-right:7px solid #1976d2;
-    border-radius:16px;
-    padding:18px 20px;
-    margin:20px 0;
-    color:#0d2b4e;
-  }
-  .qbox h3{color:#0d47a1;margin-top:0;}
-  
-  /* کادر جواب */
-  .abox{
-    background:#e8f5e9;
-    border-right:7px solid #2e7d32;
-    border-radius:16px;
-    padding:18px 20px;
-    margin:20px 0;
-    color:#1b3b1f;
-  }
-  .abox h3{color:#1b5e20;margin-top:0;}
-  
-  /* کادر یادآوری */
-  .reminder{
-    background:#fff3e0;
-    border-right:7px solid #ef6c00;
-    border-radius:14px;
-    padding:14px 18px;
-    margin:16px 0;
-    color:#5d3b00;
-  }
-  .reminder strong{color:#bf360c;}
-  
-  /* کادر نکته مهم */
-  .important{
-    background:#fce4ec;
-    border-right:7px solid #c2185b;
-    border-radius:14px;
-    padding:14px 18px;
-    margin:16px 0;
-    color:#4a0d24;
-  }
-  .important strong{color:#880e4f;}
-
-  /* استایل جداول با خطوط کامل */
-  table{
-    width:100%;
-    border-collapse:collapse;
-    margin:16px 0;
-    font-size:15px;
-    background:#fff;
-    border:2px solid var(--primary);
-  }
-  th{
-    background:linear-gradient(135deg,#0d47a1,#1565c0);
-    color:#fff;
-    padding:10px;
-    border:1px solid #90caf9;
-    text-align:center;
-  }
-  td{
-    border:1px solid #90a4ae;
-    padding:9px 10px;
-    vertical-align:middle;
-    text-align:center;
-  }
-  tr:nth-child(even) td{background:#f7fbff;}
-
-  /* استایل شکل‌ها */
-  .fig{
-    text-align:center;
-    margin:22px 0;
-    padding:12px;
-    background:#fbfdff;
-    border:1px solid #e1ecf7;
-    border-radius:16px;
-  }
-  .fig svg{max-width:100%;height:auto;display:block;margin:0 auto;}
-  .caption{
-    color:#546e7a;
-    font-size:.9rem;
-    margin-top:10px;
-  }
-  
-  .two-col{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:18px;
-    align-items:start;
-  }
-  .three-col{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:14px;
-  }
-  .mini{
-    background:#fff;
-    border:1px solid #e0e9f5;
-    border-radius:14px;
-    padding:10px;
-    text-align:center;
-  }
-  .mini svg{max-width:100%;height:auto;}
-  
-  .toc{
-    background:#f8fbff;
-    border:1px solid #dbe6f3;
-    border-radius:16px;
-    padding:16px 20px;
-  }
-  .toc a{color:#0d47a1;text-decoration:none;}
-  .toc a:hover{text-decoration:underline;}
-  .small{font-size:.92rem;color:#546e7a;}
-  .ltr{direction:ltr;display:inline-block;text-align:center;}
-  .tag{
-    background:#e3f2fd;
-    color:#0d47a1;
-    border-radius:8px;
-    padding:1px 8px;
-    font-size:.9rem;
-  }
-  
-  @media (max-width:760px){
-    .page{padding:18px;margin:12px;border-radius:16px;}
-    .two-col,.three-col{grid-template-columns:1fr;}
-    .cover h1{font-size:1.45rem;}
-  }
-  @media print{
-    .no-print{display:none!important;}
-    body{background:#fff;font-size:12pt;}
-    .page{box-shadow:none;margin:0;padding:0;max-width:100%;}
-    .cover{break-after:page;}
-    h2.section{break-after:avoid;}
-    .qbox,.abox,.reminder,.important,.fig,table{break-inside:avoid;}
-  }
+  body{font-family:Tahoma,sans-serif;background:#f0f2f5;margin:0;padding:20px}
+  .box{max-width:920px;margin:auto;background:#fff;padding:25px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+  h1{color:#2c3e50;text-align:center;margin-top:0}
+  .hint{background:#e8f4fd;padding:14px;border-radius:8px;font-size:13px;line-height:2;border-right:4px solid #3498db;margin-bottom:15px}
+  textarea{width:100%;min-height:260px;padding:12px;font-family:Consolas,monospace;font-size:13px;border:2px solid #ddd;border-radius:8px;direction:ltr;text-align:left;box-sizing:border-box}
+  textarea:focus{border-color:#3498db;outline:none}
+  button{padding:12px 20px;border:none;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;transition:.2s;color:#fff}
+  .b1{background:#e67e22}.b1:hover{background:#d35400}
+  .b2{background:#3498db}.b2:hover{background:#2980b9}
+  .b3{background:#27ae60}.b3:hover{background:#229954}
+  .b4{background:#95a5a6}.b4:hover{background:#7f8c8d}
+  button:disabled{background:#bdc3c7;cursor:not-allowed}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+  #status{margin-top:15px;padding:14px;border-radius:8px;display:none}
+  .ok{background:#d4edda;color:#155724;border:1px solid #c3e6cb}
+  .err{background:#f8d7da;color:#721c24;border:1px solid #f5c6cb}
+  #errList{max-height:200px;overflow-y:auto;margin-top:8px;font-family:Consolas,monospace;direction:ltr;text-align:left;font-size:12px}
+  .fname{display:flex;gap:10px;align-items:center;margin-top:15px}
+  .fname input{flex:1;padding:10px;border:2px solid #ddd;border-radius:8px;font-family:Consolas,monospace;direction:ltr}
+  .info{font-size:13px;color:#555;margin-top:12px;line-height:2}
 </style>
 </head>
 <body>
+<div class="box">
+  <h1>🔧 سازنده HEX برای Proteus</h1>
 
-<div class="toolbar no-print">
-  <button onclick="downloadWord()">دانلود فایل Word</button>
-  <button onclick="window.print()">چاپ / ذخیره PDF</button>
+  <div class="hint">
+    <strong>روش ۱ — تست سریع Proteus شما:</strong> روی دکمه نارنجی «بارگذاری HEX نمونه» بزنید → دانلود → در Proteus بارگذاری کنید → LED روی PB0 باید چشمک بزند ✅<br>
+    <strong>روش ۲ — برنامه واقعی خودتان:</strong> فایل <code>.hex</code> که CodeVision ساخته را با Notepad باز کنید → اینجا بچسبانید → «بررسی» → «دانلود» ✅
+  </div>
+
+  <textarea id="hexInput" placeholder="اینجا محتوای فایل .hex را بچسبانید..."></textarea>
+
+  <div class="fname">
+    <label style="font-weight:bold">نام فایل:</label>
+    <input type="text" id="filename" value="firmware.hex">
+  </div>
+
+  <div class="row">
+    <button class="b1" onclick="loadDemo()">📥 بارگذاری HEX نمونه (LED چشمک‌زن)</button>
+    <button class="b2" onclick="validate()">✅ بررسی صحت</button>
+    <button class="b3" id="dlBtn" onclick="download()" disabled>⬇️ دانلود فایل HEX</button>
+    <button class="b4" onclick="clearAll()">🗑️ پاک کردن</button>
+  </div>
+
+  <div id="status"></div>
+  <div id="info" class="info"></div>
 </div>
 
-<main id="doc" class="page">
-
-  <!-- صفحه اول (جلد) -->
-  <section class="cover">
-    <div class="bismillah">به نام خدایی که در همین حالیست</div>
-    <h1>جزوه ماشین‌های الکتریکی ۱</h1>
-    <h2>فصل سوم: ماشین‌های جریان مستقیم (DC)</h2>
-    <div class="meta">
-      <div><strong>تدوین‌گر جزوه:</strong> محمدرسول یزدیان</div>
-      <div><strong>زیر نظر:</strong> استاد صدر</div>
-      <div><strong>موضوع:</strong> اصول، مدل‌سازی، سیم‌پیچی، ژنراتور DC و طبقه‌بندی تحریک</div>
-    </div>
-    <div class="note">
-      <strong>تذکر مهم:</strong> حضور فعال و منظم در کلاس، پیش‌نیاز فهم دقیق ماشین‌های DC است.
-      این جزوه خلاصه‌ای منظم از مطالب کلاس است و جای پرسش در کلاس، تمرین و حل مسئله را نمی‌گیرد.
-      لطفاً قبل از کلاس، مرور کوتاهی روی فرمول‌ها و شکل‌ها داشته باشید.
-    </div>
-  </section>
-
-  <!-- فهرست -->
-  <section>
-    <h2 class="section">فهرست مطالب</h2>
-    <div class="toc">
-      <ol>
-        <li><a href="#sec1">مقدمه و اصول تبدیل انرژی در ماشین DC</a></li>
-        <li><a href="#sec2">ساختار پایه: حلقه، کلاف و سیم‌پیچی</a></li>
-        <li><a href="#sec3">زاویه مکانیکی و زاویه الکتریکی</a></li>
-        <li><a href="#sec4">مدل ژنراتور DC تحریک مستقل</a></li>
-        <li><a href="#sec5">سیم‌پیچی حلقی و موجی، ثابت ماشین و روابط EMF و گشتاور</a></li>
-        <li><a href="#sec6">مثال تشریحی چهارقطبی: حلقی و موجی</a></li>
-        <li><a href="#sec7">منحنی مغناطیس‌پذیری و اشباع در ماشین DC</a></li>
-        <li><a href="#sec8">طبقه‌بندی ماشین‌های DC بر اساس اتصال تحریک</a></li>
-        <li><a href="#sec9">جمع‌بندی و مرور فرمول‌ها</a></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 1 -->
-  <section id="sec1">
-    <h2 class="section">۱) مقدمه و اصول تبدیل انرژی در ماشین DC</h2>
-    <p>
-      ماشین الکتریکی، وسیله‌ای برای تبدیل انرژی بین سیستم الکتریکی و سیستم مکانیکی است.
-      در حالت موتوری، انرژی الکتریکی به انرژی مکانیکی تبدیل می‌شود و در حالت ژنراتوری،
-      انرژی مکانیکی به انرژی الکتریکی تبدیل می‌شود.
-    </p>
-
-    <div class="two-col">
-      <div class="qbox">
-        <h3>سمت الکتریکی</h3>
-        <p>کمیت‌های اصلی: ولتاژ <span class="ltr">e</span> و جریان <span class="ltr">i</span>.</p>
-        <div class="formula">P = e · i</div>
-      </div>
-      <div class="abox">
-        <h3>سمت مکانیکی</h3>
-        <p>کمیت‌های اصلی: گشتاور <span class="ltr">τ</span> و سرعت زاویه‌ای <span class="ltr">ω</span>.</p>
-        <div class="formula">P = τ · ω</div>
-      </div>
-    </div>
-
-    <p>
-      در یک ماشین ایده‌آل (بدون تلفات)، توان الکتریکی و توان مکانیکی برابرند:
-    </p>
-    <div class="formula big">P<sub>e</sub> = P<sub>m</sub> &nbsp;&nbsp;⇒&nbsp;&nbsp; e·i = τ·ω</div>
-
-    <div class="reminder">
-      <strong>یادآوری:</strong> جهت تبدیل انرژی در ماشین DC دوطرفه است؛
-      اگر ماشین انرژی الکتریکی بگیرد و گشتاور مکانیکی بدهد «موتور» است و اگر انرژی مکانیکی بگیرد
-      و ولتاژ/جریان الکتریکی بدهد «ژنراتور» است.
-    </div>
-
-    <div class="fig">
-      <svg viewBox="0 0 520 270" role="img" aria-label="ساختار پایه ماشین DC دو قطبی">
-        <defs>
-          <marker id="arrow1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-            <path d="M0,0 L0,6 L9,3 z" fill="#0d47a1"/>
-          </marker>
-        </defs>
-        <rect x="1" y="1" width="518" height="268" rx="18" fill="#fbfdff" stroke="#dbe6f3"/>
-        <!-- استاتور -->
-        <circle cx="260" cy="135" r="105" fill="#ffffff" stroke="#0d47a1" stroke-width="5"/>
-        <path d="M170 135 A90 90 0 0 1 350 135" fill="none" stroke="#90caf9" stroke-width="10"/>
-        <path d="M350 135 A90 90 0 0 1 170 135" fill="none" stroke="#f8bbd0" stroke-width="10"/>
-        <!-- قطب‌ها -->
-        <rect x="215" y="55" width="90" height="34" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="3"/>
-        <text x="260" y="78" text-anchor="middle" font-size="18" fill="#0d47a1" font-family="Tahoma">N</text>
-        <rect x="215" y="181" width="90" height="34" rx="8" fill="#fce4ec" stroke="#c2185b" stroke-width="3"/>
-        <text x="260" y="204" text-anchor="middle" font-size="18" fill="#c2185b" font-family="Tahoma">S</text>
-        <!-- روتور -->
-        <circle cx="260" cy="135" r="55" fill="#fff8e1" stroke="#ef6c00" stroke-width="4"/>
-        <circle cx="260" cy="135" r="8" fill="#0d47a1"/>
-        <line x1="260" y1="135" x2="345" y2="110" stroke="#2e7d32" stroke-width="4" marker-end="url(#arrow1)"/>
-        <text x="355" y="106" font-size="16" fill="#2e7d32" font-family="Tahoma">ω</text>
-        <text x="260" y="132" text-anchor="middle" font-size="12" fill="#555" font-family="Tahoma">روتور</text>
-        <text x="55" y="140" font-size="15" fill="#0d47a1" font-family="Tahoma">استاتور</text>
-      </svg>
-      <div class="caption">شکل ۱: ساختار پایه یک ماشین DC دو قطبی و جهت سرعت زاویه‌ای روتور.</div>
-    </div>
-  </section>
-
-  <!-- 2 -->
-  <section id="sec2">
-    <h2 class="section">۲) ساختار پایه: حلقه، کلاف و سیم‌پیچی</h2>
-    <ul>
-      <li><strong>حلقه:</strong> از دو هادی تشکیل می‌شود که سرهای آن‌ها به هم وصل شده است.</li>
-      <li><strong>کلاف:</strong> از اتصال سری چندین حلقه به یکدیگر تشکیل می‌شود.</li>
-      <li><strong>سیم‌پیچی:</strong> از اتصال سری چندین کلاف به یکدیگر تشکیل می‌شود.</li>
-    </ul>
-
-    <div class="fig">
-      <svg viewBox="0 0 620 190" role="img" aria-label="حلقه، کلاف و سیم‌پیچی">
-        <rect x="1" y="1" width="618" height="188" rx="16" fill="#fbfdff" stroke="#dbe6f3"/>
-        <!-- حلقه -->
-        <g stroke="#0d47a1" stroke-width="4" fill="none">
-          <path d="M55 55 C95 20, 135 20, 165 55 C135 90, 95 90, 55 55"/>
-          <path d="M55 135 C95 100, 135 100, 165 135 C135 170, 95 170, 55 135"/>
-        </g>
-        <circle cx="55" cy="55" r="6" fill="#c2185b"/>
-        <circle cx="165" cy="55" r="6" fill="#c2185b"/>
-        <circle cx="55" cy="135" r="6" fill="#c2185b"/>
-        <circle cx="165" cy="135" r="6" fill="#c2185b"/>
-        <text x="110" y="185" text-anchor="middle" font-size="15" fill="#0d47a1" font-family="Tahoma">حلقه</text>
-
-        <!-- کلاف -->
-        <g stroke="#2e7d32" stroke-width="4" fill="none">
-          <path d="M260 55 C300 20, 340 20, 370 55 C340 90, 300 90, 260 55"/>
-          <path d="M260 135 C300 100, 340 100, 370 135 C340 170, 300 170, 260 135"/>
-          <path d="M370 55 L420 55 L420 135 L370 135"/>
-        </g>
-        <circle cx="260" cy="55" r="6" fill="#c2185b"/>
-        <circle cx="260" cy="135" r="6" fill="#c2185b"/>
-        <text x="340" y="185" text-anchor="middle" font-size="15" fill="#2e7d32" font-family="Tahoma">کلاف (چند حلقه سری)</text>
-
-        <!-- سیم‌پیچی -->
-        <g stroke="#6a1b9a" stroke-width="4" fill="none">
-          <path d="M470 55 C500 30, 530 30, 555 55 C530 80, 500 80, 470 55"/>
-          <path d="M470 100 C500 75, 530 75, 555 100 C530 125, 500 125, 470 100"/>
-          <path d="M470 145 C500 120, 530 120, 555 145 C530 170, 500 170, 470 145"/>
-          <path d="M555 55 L590 55 L590 145 L555 145"/>
-        </g>
-        <text x="530" y="185" text-anchor="middle" font-size="15" fill="#6a1b9a" font-family="Tahoma">سیم‌پیچی (چند کلاف سری)</text>
-      </svg>
-      <div class="caption">شکل ۲: رابطه حلقه، کلاف و سیم‌پیچی در آرمیچر ماشین DC.</div>
-    </div>
-  </section>
-
-  <!-- 3 -->
-  <section id="sec3">
-    <h2 class="section">۳) زاویه مکانیکی و زاویه الکتریکی</h2>
-    <p>
-      <strong>زاویه مکانیکی <span class="ltr">θ<sub>m</sub></span>:</strong>
-      میزان جابه‌جایی زاویه‌ای مکانیکی روتور است. در <span class="ltr">۳۶۰°</span> مکانیکی،
-      یک سیکل مکانیکی کامل می‌شود.
-    </p>
-    <p>
-      <strong>زاویه الکتریکی <span class="ltr">θ<sub>e</sub></span>:</strong>
-      میزان جابه‌جایی زاویه‌ای الکتریکی است. در <span class="ltr">۳۶۰°</span> الکتریکی،
-      یک سیکل الکتریکی کامل می‌شود.
-    </p>
-
-    <div class="formula big">
-      θ<sub>e</sub> = (P / 2) · θ<sub>m</sub>
-    </div>
-    <p><span class="tag">P</span> تعداد قطب‌های ماشین است.</p>
-
-    <div class="two-col">
-      <div class="fig">
-        <svg viewBox="0 0 360 220" role="img" aria-label="نمودار توزیع شار بر حسب زاویه مکانیکی">
-          <rect x="1" y="1" width="358" height="218" rx="14" fill="#ffffff" stroke="#dbe6f3"/>
-          <!-- محورها -->
-          <line x1="45" y1="180" x2="330" y2="180" stroke="#333" stroke-width="2" marker-end="url(#arrow1)"/>
-          <line x1="45" y1="180" x2="45" y2="25" stroke="#333" stroke-width="2" marker-end="url(#arrow1)"/>
-          <!-- خطوط راهنما -->
-          <line x1="45" y1="100" x2="320" y2="100" stroke="#e0e0e0" stroke-width="1"/>
-          <!-- منحنی -->
-          <path d="M45 100 L75 65 L130 65 L155 100 L185 135 L235 135 L260 100 L310 100"
-                fill="none" stroke="#0d47a1" stroke-width="4"/>
-          <!-- خطوط چین -->
-          <line x1="120" y1="180" x2="120" y2="65" stroke="#90caf9" stroke-dasharray="5 4"/>
-          <line x1="245" y1="180" x2="245" y2="135" stroke="#f48fb1" stroke-dasharray="5 4"/>
-          <!-- متن‌ها -->
-          <text x="335" y="200" font-size="13" font-family="Tahoma">θ<sub>m</sub></text>
-          <text x="20" y="28" font-size="13" font-family="Tahoma">B(θ)</text>
-          <text x="115" y="198" font-size="13" fill="#1565c0" font-family="Tahoma">π</text>
-          <text x="240" y="198" font-size="13" fill="#c2185b" font-family="Tahoma">2π</text>
-          <text x="92" y="55" font-size="14" fill="#1565c0" font-family="Tahoma">N</text>
-          <text x="205" y="155" font-size="14" fill="#c2185b" font-family="Tahoma">S</text>
-        </svg>
-        <div class="caption">شکل ۳: توزیع تقریبی چگالی شار در یک قطب.</div>
-      </div>
-
-      <div class="fig">
-        <svg viewBox="0 0 360 220" role="img" aria-label="رابطه زاویه الکتریکی و مکانیکی">
-          <rect x="1" y="1" width="358" height="218" rx="14" fill="#ffffff" stroke="#dbe6f3"/>
-          <!-- محورها -->
-          <line x1="45" y1="180" x2="330" y2="180" stroke="#333" stroke-width="2" marker-end="url(#arrow1)"/>
-          <line x1="45" y1="180" x2="45" y2="25" stroke="#333" stroke-width="2" marker-end="url(#arrow1)"/>
-          <!-- منحنی -->
-          <path d="M45 100 L80 60 L120 60 L145 100 L180 140 L215 140 L240 100 L275 60 L310 60"
-                fill="none" stroke="#6a1b9a" stroke-width="4"/>
-          <!-- خطوط چین -->
-          <line x1="120" y1="180" x2="120" y2="60" stroke="#ce93d8" stroke-dasharray="5 4"/>
-          <line x1="240" y1="180" x2="240" y2="100" stroke="#ce93d8" stroke-dasharray="5 4"/>
-          <!-- متن‌ها -->
-          <text x="335" y="200" font-size="13" font-family="Tahoma">θ<sub>m</sub></text>
-          <text x="20" y="28" font-size="13" font-family="Tahoma">θ<sub>e</sub></text>
-          <text x="112" y="198" font-size="13" fill="#6a1b9a" font-family="Tahoma">π</text>
-          <text x="232" y="198" font-size="13" fill="#6a1b9a" font-family="Tahoma">2π</text>
-          <text x="160" y="42" font-size="14" fill="#6a1b9a" font-family="Tahoma">P/2 = 2</text>
-        </svg>
-        <div class="caption">شکل ۴: برای ماشین چهارقطبی، دو سیکل الکتریکی در یک دور مکانیکی داریم.</div>
-      </div>
-    </div>
-
-    <div class="reminder">
-      <strong>یادآوری:</strong> هرچه تعداد قطب‌ها بیشتر باشد، برای یک دور مکانیکی،
-      تعداد سیکل‌های الکتریکی بیشتری تولید می‌شود؛ بنابراین <span class="ltr">θ<sub>e</sub></span>
-      با ضریب <span class="ltr">P/2</span> از <span class="ltr">θ<sub>m</sub></span> بزرگ‌تر است.
-    </div>
-  </section>
-
-  <!-- 4 -->
-  <section id="sec4">
-    <h2 class="section">۴) مدل ژنراتور DC تحریک مستقل</h2>
-    <p>
-      در ژنراتور تحریک مستقل، مدار تحریک از مدار آرمیچر جدا است. مقاومت‌های مدار تحریک و آرمیچر
-      در شکل زیر نشان داده شده‌اند.
-    </p>
-
-    <div class="fig">
-      <svg viewBox="0 0 560 270" role="img" aria-label="مدل ژنراتور DC تحریک مستقل">
-        <rect x="1" y="1" width="558" height="268" rx="18" fill="#fbfdff" stroke="#dbe6f3"/>
-        <!-- مدار تحریک -->
-        <line x1="55" y1="55" x2="230" y2="55" stroke="#0d47a1" stroke-width="3"/>
-        <line x1="55" y1="55" x2="55" y2="120" stroke="#0d47a1" stroke-width="3"/>
-        <line x1="55" y1="120" x2="105" y2="120" stroke="#0d47a1" stroke-width="3"/>
-        <rect x="105" y="108" width="55" height="24" fill="#fff" stroke="#0d47a1" stroke-width="3"/>
-        <text x="132" y="126" text-anchor="middle" font-size="14" fill="#0d47a1" font-family="Tahoma">R<sub>f</sub></text>
-        <line x1="160" y1="120" x2="230" y2="120" stroke="#0d47a1" stroke-width="3"/>
-        <line x1="230" y1="55" x2="230" y2="120" stroke="#0d47a1" stroke-width="3"/>
-        <text x="245" y="90" font-size="15" fill="#0d47a1" font-family="Tahoma">V<sub>f</sub></text>
-        <text x="185" y="45" font-size="15" fill="#0d47a1" font-family="Tahoma">I<sub>f</sub></text>
-        <circle cx="65" cy="55" r="4" fill="#0d47a1"/>
-        <circle cx="220" cy="55" r="4" fill="#0d47a1"/>
-
-        <!-- آرمیچر -->
-        <circle cx="330" cy="155" r="38" fill="#fff8e1" stroke="#ef6c00" stroke-width="4"/>
-        <text x="330" y="160" text-anchor="middle" font-size="15" fill="#bf360c" font-family="Tahoma">G</text>
-        <line x1="292" y1="155" x2="250" y2="155" stroke="#2e7d32" stroke-width="3"/>
-        <line x1="250" y1="155" x2="250" y2="205" stroke="#2e7d32" stroke-width="3"/>
-        <rect x="235" y="205" width="30" height="22" fill="#fff" stroke="#2e7d32" stroke-width="3"/>
-        <text x="250" y="245" text-anchor="middle" font-size="14" fill="#2e7d32" font-family="Tahoma">R<sub>a</sub></text>
-        <line x1="265" y1="216" x2="330" y2="216" stroke="#2e7d32" stroke-width="3"/>
-        <line x1="330" y1="216" x2="330" y2="193" stroke="#2e7d32" stroke-width="3"/>
-        <line x1="368" y1="155" x2="430" y2="155" stroke="#c2185b" stroke-width="3"/>
-        <line x1="430" y1="155" x2="430" y2="105" stroke="#c2185b" stroke-width="3"/>
-        <rect x="415" y="82" width="30" height="23" fill="#fff" stroke="#c2185b" stroke-width="3"/>
-        <text x="430" y="70" text-anchor="middle" font-size="14" fill="#c2185b" font-family="Tahoma">R<sub>L</sub></text>
-        <line x1="430" y1="82" x2="430" y2="55" stroke="#c2185b" stroke-width="3"/>
-        <line x1="430" y1="55" x2="330" y2="55" stroke="#c2185b" stroke-width="3"/>
-        <line x1="330" y1="55" x2="330" y2="117" stroke="#c2185b" stroke-width="3"/>
-        <text x="385" y="145" font-size="14" fill="#c2185b" font-family="Tahoma">I<sub>a</sub></text>
-        <text x="330" y="42" text-anchor="middle" font-size="14" fill="#6a1b9a" font-family="Tahoma">V<sub>t</sub></text>
-      </svg>
-      <div class="caption">شکل ۵: مدل ساده‌شده ژنراتور DC تحریک مستقل با بار مقاومتی.</div>
-    </div>
-
-    <h3>تعریف مقاومت‌ها و کمیت‌ها</h3>
-    <ul>
-      <li><span class="ltr">R<sub>f</sub></span>: مقاومت مدار تحریک (سمت تحریک).</li>
-      <li><span class="ltr">R<sub>fc</sub></span>: مقاومت رئوستای مدار تحریک.</li>
-      <li><span class="ltr">R<sub>f</sub> + R<sub>fc</sub></span>: کل مقاومت مدار تحریک.</li>
-      <li><span class="ltr">R<sub>a</sub></span>: مقاومت آرمیچر؛ افت ولتاژ داخلی ژنراتور نیز در آن لحاظ می‌شود.</li>
-      <li><span class="ltr">R<sub>L</sub></span>: مقاومت بار.</li>
-    </ul>
-
-    <h3>معادلات حالت ماندگار</h3>
-    <p>در مدل حالت ماندگار، اندوکتانس‌ها را در نظر نمی‌گیریم:</p>
-    <div class="formula">V<sub>f</sub> = R<sub>f</sub> I<sub>f</sub></div>
-    <div class="formula">E<sub>a</sub> = V<sub>t</sub> + R<sub>a</sub> I<sub>a</sub></div>
-    <div class="formula">E<sub>a</sub> = K<sub>a</sub> φ ω<sub>m</sub></div>
-    <div class="formula">V<sub>t</sub> = E<sub>a</sub> − R<sub>a</sub> I<sub>a</sub></div>
-    <div class="formula">I<sub>a</sub> = I<sub>t</sub></div>
-    <div class="formula">V<sub>t</sub> = R<sub>L</sub> I<sub>t</sub></div>
-
-    <div class="reminder">
-      <strong>یادآوری:</strong> در ژنراتور، ولتاژ القایی <span class="ltr">E<sub>a</sub></span>
-      از ولتاژ پایانه <span class="ltr">V<sub>t</sub></span> بزرگ‌تر است؛ زیرا بخشی از ولتاژ
-      صرف افت مقاومت آرمیچر می‌شود. در موتور، <span class="ltr">E<sub>a</sub></span>
-      به عنوان نیروی ضد محرکه (Back EMF) ظاهر می‌شود.
-    </div>
-  </section>
-
-  <!-- 5 -->
-  <section id="sec5">
-    <h2 class="section">۵) سیم‌پیچی حلقی و موجی، ثابت ماشین و روابط EMF و گشتاور</h2>
-
-    <h3>سیم‌پیچی حلقی (Lap)</h3>
-    <p>در سیم‌پیچی حلقی، تعداد مسیرهای موازی برابر تعداد قطب‌ها است:</p>
-    <div class="formula">a = P</div>
-    <p>بنابراین برای جریان زیاد و ولتاژ کم مناسب‌تر است.</p>
-
-    <h3>سیم‌پیچی موجی (Wave)</h3>
-    <p>در سیم‌پیچی موجی، تعداد مسیرهای موازی معمولاً ۲ عدد است:</p>
-    <div class="formula">a = 2</div>
-    <p>بنابراین برای جریان کم و ولتاژ زیاد مناسب‌تر است.</p>
-
-    <div class="two-col">
-      <div class="fig">
-        <svg viewBox="0 0 360 200" role="img" aria-label="سیم‌پیچی حلقی">
-          <rect x="1" y="1" width="358" height="198" rx="14" fill="#ffffff" stroke="#dbe6f3"/>
-          <text x="180" y="28" text-anchor="middle" font-size="15" fill="#0d47a1" font-family="Tahoma">حلقی: a = P</text>
-          <circle cx="180" cy="110" r="55" fill="#fff8e1" stroke="#ef6c00" stroke-width="4"/>
-          <g stroke="#0d47a1" stroke-width="4" fill="none">
-            <path d="M125 110 A55 55 0 0 1 235 110"/>
-            <path d="M125 110 A55 55 0 0 0 235 110"/>
-            <path d="M155 55 L155 35"/>
-            <path d="M205 55 L205 35"/>
-            <path d="M155 165 L155 185"/>
-            <path d="M205 165 L205 185"/>
-          </g>
-          <text x="180" y="192" text-anchor="middle" font-size="13" fill="#546e7a" font-family="Tahoma">مسیرهای موازی بیشتر</text>
-        </svg>
-        <div class="caption">شکل ۶: سیم‌پیچی حلقی؛ مناسب جریان زیاد.</div>
-      </div>
-
-      <div class="fig">
-        <svg viewBox="0 0 360 200" role="img" aria-label="سیم‌پیچی موجی">
-          <rect x="1" y="1" width="358" height="198" rx="14" fill="#ffffff" stroke="#dbe6f3"/>
-          <text x="180" y="28" text-anchor="middle" font-size="15" fill="#6a1b9a" font-family="Tahoma">موجی: a = 2</text>
-          <circle cx="180" cy="110" r="55" fill="#f3e5f5" stroke="#8e24aa" stroke-width="4"/>
-          <g stroke="#6a1b9a" stroke-width="4" fill="none">
-            <path d="M130 70 C160 30, 200 30, 230 70 C200 100, 160 100, 130 70"/>
-            <path d="M130 150 C160 110, 200 110, 230 150 C200 180, 160 180, 130 150"/>
-            <path d="M230 70 L250 70 L250 150 L230 150"/>
-          </g>
-          <text x="180" y="192" text-anchor="middle" font-size="13" fill="#546e7a" font-family="Tahoma">مسیرهای موازی کم</text>
-        </svg>
-        <div class="caption">شکل ۷: سیم‌پیچی موجی؛ مناسب ولتاژ زیاد.</div>
-      </div>
-    </div>
-
-    <h3>ثابت ماشین</h3>
-    <div class="formula big">K<sub>a</sub> = (Z · P) / (2π · a)</div>
-    <div class="formula">Z = 2N</div>
-    <p>در این روابط، <span class="ltr">Z</span> تعداد کل هادی‌های آرمیچر و <span class="ltr">N</span> تعداد دورهای مؤثر (تعداد حلقه‌ها) است.</p>
-
-    <h3>نیروی محرکه الکتریکی القایی</h3>
-    <div class="formula big">E<sub>a</sub> = K<sub>a</sub> φ ω<sub>m</sub></div>
-    <p>این رابطه هم در حالت ژنراتوری (ولتاژ القایی) و هم در حالت موتوری (نیروی ضد محرکه یا Back EMF) کاربرد دارد.</p>
-
-    <h3>گشتاور الکترومغناطیسی</h3>
-    <div class="formula big">τ<sub>a</sub> = K<sub>a</sub> φ I<sub>a</sub></div>
-
-    <h3>توان مکانیکی و الکتریکی</h3>
-    <div class="formula">
-      E<sub>a</sub> I<sub>a</sub> = K<sub>a</sub> φ ω<sub>m</sub> I<sub>a</sub>
-      = τ<sub>a</sub> ω<sub>m</sub>
-      &nbsp;&nbsp;⇒&nbsp;&nbsp; P<sub>e</sub> = P<sub>m</sub>
-    </div>
-
-    <div class="important">
-      <strong>نکته مهم:</strong> در سیم‌پیچی حلقی <span class="ltr">a = P</span> است؛
-      پس جریان هر کلاف برابر <span class="ltr">I<sub>coil</sub> = I<sub>a</sub>/a</span> است.
-      در سیم‌پیچی موجی <span class="ltr">a = 2</span> است؛ بنابراین برای داشتن گشتاور یکسان،
-      جریان آرمیچر کمتر و ولتاژ بیشتر خواهد بود.
-    </div>
-  </section>
-
-  <!-- 6 -->
-  <section id="sec6">
-    <h2 class="section">۶) مثال تشریحی چهارقطبی: حلقی و موجی</h2>
-
-    <div class="qbox">
-      <h3>کادر سؤال</h3>
-      <p>
-        یک ماشین DC چهارقطبی مفروض است. شعاع متوسط روتور <span class="ltr">r = 12.5 cm</span>
-        و طول محوری <span class="ltr">l = 25 cm</span> است. قطب‌ها ۷۵٪ محیط آرمیچر را می‌پوشانند
-        و چگالی شار مؤثر <span class="ltr">B = 0.75 T</span> در نظر گرفته می‌شود.
-        آرمیچر از ۳۳ شیار تشکیل شده و در هر کلاف ۷ دور سیم وجود دارد
-        (هر کلاف هفت حلقه). کلاف‌ها در ۳۳ شیار جای گرفته‌اند.
-      </p>
-      <p>
-        <strong>الف)</strong> اگر سیم‌پیچی آرمیچر از نوع حلقی باشد، ضریب ثابت ماشین
-        <span class="ltr">K<sub>a</sub></span> را حساب کنید.
-      </p>
-      <p>
-        <strong>ب)</strong> اگر سرعت آرمیچر ۱۰۰۰ دور بر دقیقه باشد، نیروی محرکه القایی
-        <span class="ltr">E<sub>a</sub></span> را به دست آورید.
-      </p>
-      <p>
-        <strong>ج)</strong> اگر جریان آرمیچر <span class="ltr">I<sub>a</sub> = 400 A</span> باشد،
-        جریان هر کلاف و گشتاور الکترومغناطیسی حاصله را حساب کنید.
-      </p>
-      <p>
-        <strong>د)</strong> توان حاصله توسط آرمیچر را بیابید.
-      </p>
-      <p>
-        <strong>۲)</strong> اگر سیم‌پیچی آرمیچر از نوع موجی باشد و جریان هر کلاف ۱۰۰ آمپر باشد،
-        قسمت‌های الف تا د را دوباره بررسی کنید.
-      </p>
-    </div>
-
-    <div class="reminder">
-      <strong>یادآوری حل:</strong> در حل جزوه، جریان آرمیچر <span class="ltr">400 A</span>
-      در نظر گرفته شده است. همچنین رابطه دقیق شار قطب به صورت
-      <span class="ltr">φ = B × A<sub>pole</sub></span> است که در آن
-      <span class="ltr">A<sub>pole</sub> = 0.75 × (2πrl / P)</span>.
-    </div>
-
-    <div class="abox">
-      <h3>کادر پاسخ تشریحی</h3>
-
-      <h4>قسمت ۱: سیم‌پیچی حلقی</h4>
-      <p><strong>الف) محاسبه ثابت ماشین</strong></p>
-      <p>برای سیم‌پیچی حلقی:</p>
-      <div class="formula">a = P = 4</div>
-      <p>تعداد هادی‌های آرمیچر:</p>
-      <div class="formula">Z = 2N = 2 × 33 × 7 = 462</div>
-      <p>بنابراین:</p>
-      <div class="formula">
-        K<sub>a</sub> = (Z · P) / (2π · a)
-        = (462 × 4) / (2π × 4) = 73.53
-      </div>
-
-      <p><strong>ب) محاسبه نیروی محرکه القایی</strong></p>
-      <p>ابتدا شار هر قطب را حساب می‌کنیم:</p>
-      <div class="formula">
-        A<sub>pole</sub> = 0.75 × (2πrl / P)
-        = 0.75 × (2π × 0.125 × 0.25 / 4)
-      </div>
-      <div class="formula">
-        φ = B × A<sub>pole</sub>
-        = 0.75 × 0.75 × (2π × 0.125 × 0.25 / 4)
-        ≈ 0.0276 Wb
-      </div>
-      <p>سرعت زاویه‌ای:</p>
-      <div class="formula">
-        ω<sub>m</sub> = (2π / 60) × n
-        = (2π / 60) × 1000 ≈ 104.72 rad/s
-      </div>
-      <p>پس:</p>
-      <div class="formula">
-        E<sub>a</sub> = K<sub>a</sub> φ ω<sub>m</sub>
-        = 73.53 × 0.0276 × 104.72 ≈ 212.8 V
-      </div>
-
-      <p><strong>ج) جریان کلاف و گشتاور</strong></p>
-      <p>در سیم‌پیچی حلقی:</p>
-      <div class="formula">
-        I<sub>coil</sub> = I<sub>a</sub> / a = 400 / 4 = 100 A
-      </div>
-      <p>گشتاور الکترومغناطیسی:</p>
-      <div class="formula">
-        τ = K<sub>a</sub> φ I<sub>a</sub>
-        = 73.53 × 0.0276 × 400 ≈ 811.8 N·m
-      </div>
-
-      <p><strong>د) توان آرمیچر</strong></p>
-      <div class="formula">
-        P = E<sub>a</sub> I<sub>a</sub>
-        = 212.8 × 400 ≈ 85.1 kW
-      </div>
-      <p>کنترل با رابطه مکانیکی:</p>
-      <div class="formula">
-        P = τ ω<sub>m</sub>
-        = 811.8 × 104.72 ≈ 85.0 kW
-      </div>
-
-      <h4>قسمت ۲: سیم‌پیچی موجی</h4>
-      <p><strong>الف) محاسبه ثابت ماشین</strong></p>
-      <div class="formula">a = 2</div>
-      <div class="formula">
-        K<sub>a</sub> = (Z · P) / (2π · a)
-        = (462 × 4) / (2π × 2) ≈ 147.06
-      </div>
-
-      <p><strong>ب) نیروی محرکه القایی</strong></p>
-      <div class="formula">
-        E<sub>a</sub> = K<sub>a</sub> φ ω<sub>m</sub>
-        = 147.06 × 0.0276 × 104.72 ≈ 425 V
-      </div>
-
-      <p><strong>ج) جریان آرمیچر و گشتاور</strong></p>
-      <p>اگر جریان هر کلاف ۱۰۰ آمپر باشد:</p>
-      <div class="formula">
-        I<sub>a</sub> = a × I<sub>coil</sub> = 2 × 100 = 200 A
-      </div>
-      <p>گشتاور:</p>
-      <div class="formula">
-        τ = K<sub>a</sub> φ I<sub>a</sub>
-        = 147.06 × 0.0276 × 200 ≈ 811.8 N·m
-      </div>
-      <p>دقت کنید گشتاور با حالت حلقی برابر است؛ اما جریان آرمیچر نصف و ولتاژ تقریباً دو برابر شده است.</p>
-
-      <p><strong>د) توان</strong></p>
-      <div class="formula">
-        P = E<sub>a</sub> I<sub>a</sub>
-        = 425 × 200 ≈ 85 kW
-      </div>
-      <div class="formula">
-        P = τ ω<sub>m</sub>
-        = 811.8 × 104.72 ≈ 85 kW
-      </div>
-    </div>
-
-    <h3>جدول مقایسه نتایج مثال</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>کمیت</th>
-          <th>سیم‌پیچی حلقی</th>
-          <th>سیم‌پیچی موجی</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>تعداد مسیرهای موازی <span class="ltr">a</span></td><td>۴</td><td>۲</td></tr>
-        <tr><td>ثابت ماشین <span class="ltr">K<sub>a</sub></span></td><td>۷۳٫۵۳</td><td>۱۴۷٫۰۶</td></tr>
-        <tr><td>نیروی محرکه <span class="ltr">E<sub>a</sub></span></td><td>≈ ۲۱۲٫۸ V</td><td>≈ ۴۲۵ V</td></tr>
-        <tr><td>جریان کلاف</td><td>۱۰۰ A</td><td>۱۰۰ A</td></tr>
-        <tr><td>جریان آرمیچر</td><td>۴۰۰ A</td><td>۲۰۰ A</td></tr>
-        <tr><td>گشتاور</td><td>≈ ۸۱۱٫۸ N·m</td><td>≈ ۸۱۱٫۸ N·m</td></tr>
-        <tr><td>توان</td><td>≈ ۸۵ kW</td><td>≈ ۸۵ kW</td></tr>
-      </tbody>
-    </table>
-
-    <div class="important">
-      <strong>نتیجه:</strong> با تغییر نوع سیم‌پیچی از حلقی به موجی، برای حفظ توان و گشتاور،
-      ولتاژ افزایش و جریان کاهش می‌یابد. این همان دلیل اصلی استفاده از موجی برای ولتاژ زیاد
-      و جریان کم، و حلقی برای جریان زیاد و ولتاژ کم است.
-    </div>
-  </section>
-
-  <!-- 7 -->
-  <section id="sec7">
-    <h2 class="section">۷) منحنی مغناطیس‌پذیری و اشباع در ماشین DC</h2>
-
-    <p>در ماشین DC، شار هر قطب به دو عامل اصلی بستگی دارد:</p>
-    <ol>
-      <li>نیروی محرکه مغناطیسی ناشی از قطب، <span class="ltr">F<sub>p</sub></span>.</li>
-      <li>مقاومت مغناطیسی مسیر، <span class="ltr">R</span>.</li>
-    </ol>
-
-    <p>در حالت خطی (بدون اشباع)، رابطه شار و نیروی محرکه مغناطیسی تقریباً خطی است:</p>
-    <div class="formula">φ = F<sub>p</sub> / R<sub>g</sub></div>
-    <p>اما در عمل، هسته آهنی پس از مقداری شار، اشباع می‌شود. در این حالت افزایش <span class="ltr">F<sub>p</sub></span> باعث افزایش خطی شار نمی‌شود.</p>
-
-    <div class="fig">
-      <svg viewBox="0 0 440 250" role="img" aria-label="منحنی مغناطیس‌پذیری و اشباع">
-        <rect x="1" y="1" width="438" height="248" rx="16" fill="#ffffff" stroke="#dbe6f3"/>
-        <!-- محورها -->
-        <line x1="55" y1="205" x2="400" y2="205" stroke="#333" stroke-width="2" marker-end="url(#arrow1)"/>
-        <line x1="55" y1="205" x2="55" y2="30" stroke="#333" stroke-width="2" marker-end="url(#arrow1)"/>
-        <!-- خطوط راهنما (Grid) -->
-        <line x1="55" y1="150" x2="400" y2="150" stroke="#e0e0e0" stroke-width="1"/>
-        <line x1="55" y1="100" x2="400" y2="100" stroke="#e0e0e0" stroke-width="1"/>
-        <line x1="55" y1="50" x2="400" y2="50" stroke="#e0e0e0" stroke-width="1"/>
-        <!-- منحنی -->
-        <path d="M55 190 C95 180, 125 150, 165 110 C205 70, 250 55, 300 52 C340 50, 370 50, 395 50"
-              fill="none" stroke="#0d47a1" stroke-width="4"/>
-        <line x1="165" y1="205" x2="165" y2="110" stroke="#90caf9" stroke-dasharray="5 4"/>
-        <!-- متن‌ها -->
-        <text x="405" y="225" font-size="14" font-family="Tahoma">F<sub>p</sub> ∝ I<sub>f</sub></text>
-        <text x="25" y="35" font-size="14" font-family="Tahoma">φ</text>
-        <text x="150" y="225" font-size="13" fill="#1565c0" font-family="Tahoma">ناحیه خطی</text>
-        <text x="285" y="38" font-size="13" fill="#c2185b" font-family="Tahoma">ناحیه اشباع</text>
-      </svg>
-      <div class="caption">شکل ۸: منحنی مغناطیس‌پذیری؛ ابتدا خطی و سپس اشباع‌شده.</div>
-    </div>
-
-    <h3>تأثیر اشباع بر EMF</h3>
-    <p>چون <span class="ltr">E<sub>a</sub> = K<sub>a</sub> φ ω<sub>m</sub></span> است، در سرعت ثابت، نمودار <span class="ltr">E<sub>a</sub></span> بر حسب جریان تحریک <span class="ltr">I<sub>f</sub></span> شبیه منحنی شار خواهد بود: ابتدا افزایش سریع و سپس اشباع.</p>
-
-    <div class="two-col">
-      <div class="fig">
-        <svg viewBox="0 0 360 220" role="img" aria-label="EMF بر حسب نیروی محرکه مغناطیسی">
-          <rect x="1" y="1" width="358" height="218" rx="14" fill="#ffffff" stroke="#dbe6f3"/>
-          <!-- محورها -->
-          <line x1="45" y1="180" x2="335" y2="180" stroke="#333" stroke-width="2" marker-end="url(#arrow1)"/>
-          <line x1="45" y1="180" x2="45" y2="25" stroke="#333" stroke-width="2" marker-end="url(#arrow1)"/>
-          <!-- خطوط راهنما -->
-          <line x1="45" y1="130" x2="335" y2="130" stroke="#e0e0e0" stroke-width="1"/>
-          <line x1="45" y1="80" x2="335" y2="80" stroke="#e0e0e0" stroke-width="1"/>
-          <!-- منحنی‌ها -->
-          <path d="M45 165 C85 150, 120 95, 165 55 C205 25, 265 25, 320 25"
-                fill="none" stroke="#2e7d32" stroke-width="4"/>
-          <path d="M45 175 C90 168, 130 130, 170 95 C215 65, 270 65, 320 65"
-                fill="none" stroke="#ef6c00" stroke-width="4" stroke-dasharray="7 4"/>
-          <!-- متن‌ها -->
-          <text x="338" y="200" font-size="13" font-family="Tahoma">F<sub>p</sub> ∝ I<sub>f</sub></text>
-          <text x="25" y="30" font-size="13" font-family="Tahoma">E<sub>a</sub></text>
-          <text x="160" y="45" font-size="12" fill="#2e7d32" font-family="Tahoma">سرعت زیاد</text>
-          <text x="165" y="90" font-size="12" fill="#ef6c00" font-family="Tahoma">سرعت نصف</text>
-        </svg>
-        <div class="caption">شکل ۹: برای سرعت‌های مختلف، منحنی EMF بر حسب Fp.</div>
-      </div>
-
-      <div class="fig">
-        <svg viewBox="0 0 360 220" role="img" aria-label="EMF بر حسب جریان تحریک">
-          <rect x="1" y="1" width="358" height="218" rx="14" fill="#ffffff" stroke="#dbe6f3"/>
-          <!-- محورها -->
-          <line x1="45" y1="180" x2="335" y2="180" stroke="#333" stroke-width="2" marker-end="url(#arrow1)"/>
-          <line x1="45" y1="180" x2="45" y2="25" stroke="#333" stroke-width="2" marker-end="url(#arrow1)"/>
-          <!-- خطوط راهنما -->
-          <line x1="45" y1="130" x2="335" y2="130" stroke="#e0e0e0" stroke-width="1"/>
-          <line x1="45" y1="80" x2="335" y2="80" stroke="#e0e0e0" stroke-width="1"/>
-          <!-- منحنی -->
-          <path d="M45 160 C85 145, 120 95, 165 65 C210 40, 265 40, 320 40"
-                fill="none" stroke="#6a1b9a" stroke-width="4"/>
-          <!-- متن‌ها -->
-          <text x="330" y="200" font-size="13" font-family="Tahoma">I<sub>f</sub></text>
-          <text x="25" y="30" font-size="13" font-family="Tahoma">E<sub>a</sub></text>
-          <text x="170" y="30" font-size="12" fill="#6a1b9a" font-family="Tahoma">سرعت ثابت</text>
-          <line x1="165" y1="180" x2="165" y2="65" stroke="#ce93d8" stroke-dasharray="5 4"/>
-        </svg>
-        <div class="caption">شکل ۱۰: EMF بر حسب جریان تحریک در سرعت ثابت.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8 -->
-  <section id="sec8">
-    <h2 class="section">۸) طبقه‌بندی ماشین‌های DC بر اساس اتصال تحریک</h2>
-
-    <p>ماشین‌های DC بر اساس نحوه اتصال سیم‌پیچ تحریک به آرمیچر طبقه‌بندی می‌شوند. چهار نوع مهم عبارت‌اند از: تحریک مستقل، موازی (Shunt)، سری (Series) و مرکب (Compound).</p>
-
-    <div class="three-col">
-      <div class="mini">
-        <svg viewBox="0 0 260 150" role="img" aria-label="تحریک مستقل">
-          <rect x="1" y="1" width="258" height="148" rx="12" fill="#fff" stroke="#e0e9f5"/>
-          <text x="130" y="22" text-anchor="middle" font-size="13" fill="#0d47a1" font-family="Tahoma">تحریک مستقل</text>
-          <line x1="30" y1="50" x2="90" y2="50" stroke="#0d47a1" stroke-width="3"/>
-          <line x1="30" y1="50" x2="30" y2="105" stroke="#0d47a1" stroke-width="3"/>
-          <line x1="30" y1="105" x2="90" y2="105" stroke="#0d47a1" stroke-width="3"/>
-          <rect x="55" y="40" width="35" height="16" fill="#fff" stroke="#0d47a1" stroke-width="2"/>
-          <text x="72" y="53" text-anchor="middle" font-size="10" fill="#0d47a1" font-family="Tahoma">Rf</text>
-          <circle cx="175" cy="78" r="24" fill="#fff8e1" stroke="#ef6c00" stroke-width="3"/>
-          <text x="175" y="83" text-anchor="middle" font-size="11" fill="#bf360c" font-family="Tahoma">M/G</text>
-          <line x1="175" y1="102" x2="175" y2="125" stroke="#2e7d32" stroke-width="2"/>
-          <line x1="175" y1="54" x2="175" y2="35" stroke="#2e7d32" stroke-width="2"/>
-        </svg>
-        <div class="small">منبع تحریک جدا</div>
-      </div>
-
-      <div class="mini">
-        <svg viewBox="0 0 260 150" role="img" aria-label="تحریک موازی">
-          <rect x="1" y="1" width="258" height="148" rx="12" fill="#fff" stroke="#e0e9f5"/>
-          <text x="130" y="22" text-anchor="middle" font-size="13" fill="#0d47a1" font-family="Tahoma">موازی (Shunt)</text>
-          <line x1="45" y1="45" x2="220" y2="45" stroke="#0d47a1" stroke-width="2"/>
-          <line x1="45" y1="125" x2="220" y2="125" stroke="#0d47a1" stroke-width="2"/>
-          <line x1="70" y1="45" x2="70" y2="125" stroke="#0d47a1" stroke-width="2"/>
-          <rect x="58" y="75" width="24" height="18" fill="#fff" stroke="#0d47a1" stroke-width="2"/>
-          <text x="70" y="89" text-anchor="middle" font-size="9" fill="#0d47a1" font-family="Tahoma">Rf</text>
-          <circle cx="160" cy="85" r="22" fill="#fff8e1" stroke="#ef6c00" stroke-width="3"/>
-          <text x="160" y="90" text-anchor="middle" font-size="10" fill="#bf360c" font-family="Tahoma">A</text>
-          <line x1="160" y1="63" x2="160" y2="45" stroke="#2e7d32" stroke-width="2"/>
-          <line x1="160" y1="107" x2="160" y2="125" stroke="#2e7d32" stroke-width="2"/>
-        </svg>
-        <div class="small">تحریک موازی با آرمیچر</div>
-      </div>
-
-      <div class="mini">
-        <svg viewBox="0 0 260 150" role="img" aria-label="تحریک سری">
-          <rect x="1" y="1" width="258" height="148" rx="12" fill="#fff" stroke="#e0e9f5"/>
-          <text x="130" y="22" text-anchor="middle" font-size="13" fill="#0d47a1" font-family="Tahoma">سری (Series)</text>
-          <line x1="45" y1="60" x2="85" y2="60" stroke="#0d47a1" stroke-width="2"/>
-          <rect x="85" y="50" width="38" height="20" fill="#fff" stroke="#0d47a1" stroke-width="2"/>
-          <text x="104" y="65" text-anchor="middle" font-size="10" fill="#0d47a1" font-family="Tahoma">Rf</text>
-          <line x1="123" y1="60" x2="170" y2="60" stroke="#0d47a1" stroke-width="2"/>
-          <circle cx="190" cy="80" r="22" fill="#fff8e1" stroke="#ef6c00" stroke-width="3"/>
-          <text x="190" y="85" text-anchor="middle" font-size="10" fill="#bf360c" font-family="Tahoma">A</text>
-          <line x1="190" y1="58" x2="190" y2="40" stroke="#2e7d32" stroke-width="2"/>
-          <line x1="190" y1="102" x2="190" y2="120" stroke="#2e7d32" stroke-width="2"/>
-          <line x1="45" y1="60" x2="45" y2="120" stroke="#0d47a1" stroke-width="2"/>
-          <line x1="45" y1="120" x2="190" y2="120" stroke="#0d47a1" stroke-width="2"/>
-        </svg>
-        <div class="small">تحریک سری با آرمیچر</div>
-      </div>
-    </div>
-
-    <div class="two-col" style="margin-top:16px;">
-      <div class="mini">
-        <svg viewBox="0 0 320 170" role="img" aria-label="کمپوند اتصال کوتاه">
-          <rect x="1" y="1" width="318" height="168" rx="12" fill="#fff" stroke="#e0e9f5"/>
-          <text x="160" y="22" text-anchor="middle" font-size="13" fill="#0d47a1" font-family="Tahoma">کمپوند اتصال کوتاه</text>
-          <line x1="40" y1="55" x2="280" y2="55" stroke="#0d47a1" stroke-width="2"/>
-          <line x1="40" y1="130" x2="280" y2="130" stroke="#0d47a1" stroke-width="2"/>
-          <line x1="70" y1="55" x2="70" y2="130" stroke="#0d47a1" stroke-width="2"/>
-          <rect x="58" y="82" width="24" height="18" fill="#fff" stroke="#0d47a1" stroke-width="2"/>
-          <text x="70" y="96" text-anchor="middle" font-size="9" fill="#0d47a1" font-family="Tahoma">Rfsh</text>
-          <circle cx="170" cy="92" r="22" fill="#fff8e1" stroke="#ef6c00" stroke-width="3"/>
-          <text x="170" y="97" text-anchor="middle" font-size="10" fill="#bf360c" font-family="Tahoma">A</text>
-          <line x1="170" y1="70" x2="170" y2="55" stroke="#2e7d32" stroke-width="2"/>
-          <line x1="170" y1="114" x2="170" y2="130" stroke="#2e7d32" stroke-width="2"/>
-          <rect x="210" y="45" width="38" height="18" fill="#fff" stroke="#c2185b" stroke-width="2"/>
-          <text x="229" y="58" text-anchor="middle" font-size="9" fill="#c2185b" font-family="Tahoma">Rfs</text>
-          <line x1="248" y1="54" x2="280" y2="54" stroke="#c2185b" stroke-width="2"/>
-        </svg>
-        <div class="small">ترکیب سری و موازی</div>
-      </div>
-
-      <div class="mini">
-        <svg viewBox="0 0 320 170" role="img" aria-label="کمپوند اتصال بلند">
-          <rect x="1" y="1" width="318" height="168" rx="12" fill="#fff" stroke="#e0e9f5"/>
-          <text x="160" y="22" text-anchor="middle" font-size="13" fill="#0d47a1" font-family="Tahoma">کمپوند اتصال بلند</text>
-          <line x1="40" y1="55" x2="280" y2="55" stroke="#0d47a1" stroke-width="2"/>
-          <line x1="40" y1="130" x2="280" y2="130" stroke="#0d47a1" stroke-width="2"/>
-          <line x1="75" y1="55" x2="75" y2="130" stroke="#0d47a1" stroke-width="2"/>
-          <rect x="63" y="82" width="24" height="18" fill="#fff" stroke="#0d47a1" stroke-width="2"/>
-          <text x="75" y="96" text-anchor="middle" font-size="9" fill="#0d47a1" font-family="Tahoma">Rfsh</text>
-          <circle cx="175" cy="92" r="22" fill="#fff8e1" stroke="#ef6c00" stroke-width="3"/>
-          <text x="175" y="97" text-anchor="middle" font-size="10" fill="#bf360c" font-family="Tahoma">A</text>
-          <line x1="175" y1="70" x2="175" y2="55" stroke="#2e7d32" stroke-width="2"/>
-          <line x1="175" y1="114" x2="175" y2="130" stroke="#2e7d32" stroke-width="2"/>
-          <rect x="210" y="82" width="38" height="18" fill="#fff" stroke="#c2185b" stroke-width="2"/>
-          <text x="229" y="95" text-anchor="middle" font-size="9" fill="#c2185b" font-family="Tahoma">Rfs</text>
-          <line x1="248" y1="91" x2="280" y2="91" stroke="#c2185b" stroke-width="2"/>
-        </svg>
-        <div class="small">ترکیب با اتصال بلند</div>
-      </div>
-    </div>
-
-    <h3>ویژگی‌های مهم انواع تحریک</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>نوع تحریک</th>
-          <th>نحوه اتصال</th>
-          <th>ویژگی اصلی</th>
-          <th>کاربرد/نکته</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>مستقل</td>
-          <td>مدار تحریک جدا از آرمیچر</td>
-          <td>کنترل مستقل جریان تحریک</td>
-          <td>مناسب آزمایش و کنترل دقیق</td>
-        </tr>
-        <tr>
-          <td>موازی (Shunt)</td>
-          <td>سیم‌پیچ تحریک موازی با آرمیچر</td>
-          <td>جریان تحریک کم، حدود چند درصد جریان نامی؛ تعداد دور زیاد</td>
-          <td>نزدیک به منبع جریان/ولتاژ تقریباً ثابت</td>
-        </tr>
-        <tr>
-          <td>سری (Series)</td>
-          <td>سیم‌پیچ تحریک سری با آرمیچر</td>
-          <td>جریان تحریک برابر جریان آرمیچر؛ تعداد دور کم و سطح مقطع زیاد</td>
-          <td>گشتاور بالا در جریان زیاد؛ استحکام مکانیکی بیشتر</td>
-        </tr>
-        <tr>
-          <td>مرکب (Compound)</td>
-          <td>ترکیب سری و موازی</td>
-          <td>تلفیق ویژگی‌های سری و موازی</td>
-          <td>اتصال کوتاه و اتصال بلند</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="reminder">
-      <strong>یادآوری:</strong> در سیم‌پیچی تحریک موازی، جریان کم است و تعداد دور زیاد؛
-      در سیم‌پیچی تحریک سری، جریان زیاد است و تعداد دور کم. اگر جایی نیاز به استحکام مکانیکی
-      بیشتر و جریان بالا باشد، سیم‌پیچی سری مزیت دارد.
-    </div>
-  </section>
-
-  <!-- 9 -->
-  <section id="sec9">
-    <h2 class="section">۹) جمع‌بندی و مرور فرمول‌ها</h2>
-
-    <h3>جدول مرور فرمول‌های اصلی</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>موضوع</th>
-          <th>فرمول</th>
-          <th>توضیح کوتاه</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>توان الکتریکی</td><td class="ltr">P = e·i</td><td>توان ورودی/خروجی الکتریکی</td></tr>
-        <tr><td>توان مکانیکی</td><td class="ltr">P = τ·ω</td><td>توان مکانیکی</td></tr>
-        <tr><td>تبدیل انرژی ایده‌آل</td><td class="ltr">P<sub>e</sub> = P<sub>m</sub></td><td>بدون تلفات</td></tr>
-        <tr><td>زاویه الکتریکی</td><td class="ltr">θ<sub>e</sub> = (P/2)θ<sub>m</sub></td><td>P تعداد قطب</td></tr>
-        <tr><td>مدار تحریک</td><td class="ltr">V<sub>f</sub> = R<sub>f</sub>I<sub>f</sub></td><td>حالت ماندگار</td></tr>
-        <tr><td>ژنراتور</td><td class="ltr">E<sub>a</sub> = V<sub>t</sub> + R<sub>a</sub>I<sub>a</sub></td><td>ولتاژ القایی</td></tr>
-        <tr><td>ولتاژ پایانه</td><td class="ltr">V<sub>t</sub> = E<sub>a</sub> − R<sub>a</sub>I<sub>a</sub></td><td>افت آرمیچر</td></tr>
-        <tr><td>جریان بار</td><td class="ltr">I<sub>a</sub> = I<sub>t</sub></td><td>در مدل ساده</td></tr>
-        <tr><td>بار مقاومتی</td><td class="ltr">V<sub>t</sub> = R<sub>L</sub>I<sub>t</sub></td><td>قانون اهم بار</td></tr>
-        <tr><td>ثابت ماشین</td><td class="ltr">K<sub>a</sub> = ZP/(2πa)</td><td>Z=2N</td></tr>
-        <tr><td>EMF</td><td class="ltr">E<sub>a</sub> = K<sub>a</sub>φω<sub>m</sub></td><td>ژنراتور و موتور</td></tr>
-        <tr><td>گشتاور</td><td class="ltr">τ = K<sub>a</sub>φI<sub>a</sub></td><td>گشتاور الکترومغناطیسی</td></tr>
-        <tr><td>توان آرمیچر</td><td class="ltr">P = E<sub>a</sub>I<sub>a</sub> = τω<sub>m</sub></td><td>توان تبدیل‌شده</td></tr>
-        <tr><td>سرعت زاویه‌ای</td><td class="ltr">ω<sub>m</sub> = (2π/60)n</td><td>n بر حسب rpm</td></tr>
-        <tr><td>حلقی</td><td class="ltr">a = P</td><td>جریان زیاد، ولتاژ کم</td></tr>
-        <tr><td>موجی</td><td class="ltr">a = 2</td><td>جریان کم، ولتاژ زیاد</td></tr>
-        <tr><td>جریان کلاف</td><td class="ltr">I<sub>coil</sub> = I<sub>a</sub>/a</td><td>در سیم‌پیچی</td></tr>
-        <tr><td>شار در ناحیه خطی</td><td class="ltr">φ = F<sub>p</sub>/R<sub>g</sub></td><td>بدون اشباع</td></tr>
-      </tbody>
-    </table>
-
-    <h3>نکات کلیدی فصل</h3>
-    <ul>
-      <li>ماشین DC انرژی الکتریکی و مکانیکی را دوطرفه تبدیل می‌کند.</li>
-      <li>در حالت ایده‌آل، توان الکتریکی و مکانیکی برابر است.</li>
-      <li>رابطه زاویه الکتریکی و مکانیکی: <span class="ltr">θ<sub>e</sub> = (P/2)θ<sub>m</sub></span>.</li>
-      <li>در ژنراتور تحریک مستقل، مدار تحریک جدا از آرمیچر است.</li>
-      <li>در ژنراتور، <span class="ltr">E<sub>a</sub> > V<sub>t</sub></span> است؛ در موتور، <span class="ltr">E<sub>a</sub></span> نیروی ضد محرکه است.</li>
-      <li>ثابت ماشین به تعداد قطب‌ها، تعداد هادی‌ها و تعداد مسیرهای موازی بستگی دارد.</li>
-      <li>گشتاور با شار و جریان آرمیچر متناسب است.</li>
-      <li>سیم‌پیچی حلقی: <span class="ltr">a=P</span>، مناسب جریان زیاد؛ سیم‌پیچی موجی: <span class="ltr">a=2</span>، مناسب ولتاژ زیاد.</li>
-      <li>در ناحیه اشباع، افزایش جریان تحریک باعث افزایش خطی شار نمی‌شود.</li>
-      <li>در تحریک موازی، جریان تحریک کم و تعداد دور زیاد است؛ در تحریک سری، جریان تحریک زیاد و تعداد دور کم است.</li>
-    </ul>
-
-    <div class="important">
-      <strong>جمع‌بندی نهایی:</strong> برای حل مسائل ماشین DC، ابتدا نوع سیم‌پیچی و تعداد مسیرهای موازی
-      <span class="ltr">a</span> را مشخص کنید؛ سپس <span class="ltr">K<sub>a</sub></span>، شار
-      <span class="ltr">φ</span>، EMF و گشتاور را حساب کنید. در پایان با
-      <span class="ltr">P=E<sub>a</sub>I<sub>a</sub>=τω<sub>m</sub></span> صحت نتایج را کنترل کنید.
-    </div>
-  </section>
-
-</main>
-
 <script>
-function downloadWord() {
-  const content = document.getElementById('doc').innerHTML;
+/* HEX نمونه: برنامه چشمک‌زن LED روی PB0 برای ATmega32
+   - روشن بودن LED را با چشم می‌بینید (در Proteus: LED + مقاومت به GND)
+   - ساختار: راه‌اندازی SP، PORTB به عنوان خروجی، حلقه SBI/CBI با تاخیر */
+const DEMO_HEX = 
+`:1000000008C0000000000000000000000000000028
+:100010000FEF07BBC09A03D0C09801D0FBCF40E4DC
+:100020005FEF6FEF6A95F1F75A95E9F74A9581F717
+:02003000089531
+:00000001FF`;
 
-  const css = `
-    body{direction:rtl;font-family:Tahoma,Arial,sans-serif;line-height:1.9;color:#17202a;}
-    h1,h2,h3{color:#0d47a1;}
-    h2.section{border-bottom:2px solid #bbdefb;padding-bottom:6px;}
-    .formula{direction:ltr;text-align:center;border:1px dashed #8e24aa;background:#f3e5f5;padding:8px;margin:10px 0;font-family:"Times New Roman",serif;}
-    .qbox{background:#e3f2fd;border-right:5px solid #1976d2;padding:10px;margin:12px 0;}
-    .abox{background:#e8f5e9;border-right:5px solid #2e7d32;padding:10px;margin:12px 0;}
-    .reminder{background:#fff3e0;border-right:5px solid #ef6c00;padding:10px;margin:12px 0;}
-    .important{background:#fce4ec;border-right:5px solid #c2185b;padding:10px;margin:12px 0;}
-    .note{background:#fff8e1;border-right:5px solid #ffc107;padding:10px;margin:12px 0;}
-    
-    /* خطوط جدول در خروجی ورد */
-    table{width:100%;border-collapse:collapse;margin:10px 0;border:2px solid #0d47a1;}
-    th{background:#0d47a1;color:#fff;border:1px solid #90caf9;padding:6px;text-align:center;}
-    td{border:1px solid #90a4ae;padding:6px;text-align:center;}
-    
-    .fig{text-align:center;margin:12px 0;}
-    .caption{color:#546e7a;font-size:9pt;}
-    .cover{text-align:center;border:3px double #0d47a1;padding:20px;margin-bottom:20px;}
-    .bismillah{font-size:16pt;font-weight:bold;color:#0d47a1;}
-    .meta{display:inline-block;text-align:right;border:1px solid #dbe6f3;padding:10px;margin:10px;}
-    .small{font-size:9pt;color:#546e7a;}
-    svg{max-width:100%;height:auto;}
-    @page{size:A4;margin:2cm;}
-  `;
+let validated = false, parsed = '';
 
-  const html = `
-    <html xmlns:o="urn:schemas-microsoft-com:office:office"
-          xmlns:w="urn:schemas-microsoft-com:office:word"
-          xmlns="http://www.w3.org/TR/REC-html40">
-      <head>
-        <meta charset="UTF-8">
-        <title>جزوه ماشین‌های الکتریکی ۱ - فصل سوم</title>
-        <style>${css}</style>
-      </head>
-      <body>${content}</body>
-    </html>
-  `;
+function clean(t){
+  return t.split(/\r?\n/).map(l=>l.trim()).filter(l=>l.length>0&&l.startsWith(':')).join('\n');
+}
 
-  const blob = new Blob(['\ufeff', html], {type: 'application/msword'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'جزوه_ماشین_الکتریکی_1_فصل3_محمدرسول_یزدیان.doc';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+function checkLine(line,idx){
+  const errs=[];
+  if(!line.startsWith(':')){errs.push(`خط ${idx}: باید با : شروع شود`);return errs;}
+  const b=line.substring(1);
+  if(!/^[0-9A-Fa-f]+$/.test(b)){errs.push(`خط ${idx}: کاراکتر غیرمجاز`);return errs;}
+  if(b.length<10||b.length%2){errs.push(`خط ${idx}: طول نامعتبر`);return errs;}
+  const cnt=parseInt(b.substring(0,2),16);
+  const expLen=2+4+2+cnt*2+2;
+  if(b.length!==expLen){errs.push(`خط ${idx}: طول داده با تعداد بایت هماهنگ نیست`);return errs;}
+  let sum=0;
+  for(let i=0;i<b.length;i+=2)sum+=parseInt(b.substring(i,i+2),16);
+  if((sum&0xFF)!==0)errs.push(`خط ${idx}: چک‌سام نامعتبر (فایل خراب یا کپی ناقص)`);
+  return errs;
+}
+
+function validate(){
+  const st=document.getElementById('status');
+  const inf=document.getElementById('info');
+  const btn=document.getElementById('dlBtn');
+  st.style.display='none'; inf.textContent=''; btn.disabled=true; validated=false;
+
+  const cl=clean(document.getElementById('hexInput').value);
+  if(!cl){
+    st.className='err'; st.style.display='block';
+    st.innerHTML='❌ هیچ خط HEX معتبری پیدا نشد.';
+    return;
+  }
+  const lines=cl.split('\n');
+  let all=[], bytes=0, eof=false, min=Infinity, max=-1;
+
+  lines.forEach((ln,i)=>{
+    const e=checkLine(ln,i+1);
+    all=all.concat(e);
+    if(!e.length){
+      const b=ln.substring(1);
+      const len=parseInt(b.substring(0,2),16);
+      const addr=parseInt(b.substring(2,6),16);
+      const typ=parseInt(b.substring(6,8),16);
+      if(typ===0){bytes+=len; if(addr<min)min=addr; if(addr+len-1>max)max=addr+len-1;}
+      if(typ===1)eof=true;
+    }
+  });
+
+  if(!eof)all.push('⚠️ خط پایان (:00000001FF) وجود ندارد — Proteus بدون آن خطا می‌دهد');
+
+  if(all.length){
+    st.className='err'; st.style.display='block';
+    st.innerHTML=`<strong>❌ ${all.length} خطا:</strong><div id="errList">${all.map(e=>'• '+e).join('<br>')}</div>`;
+    return;
+  }
+
+  parsed=lines.join('\r\n')+'\r\n';
+  validated=true; btn.disabled=false;
+  st.className='ok'; st.style.display='block';
+  st.innerHTML='✅ <strong>فایل معتبر است — آماده دانلود</strong>';
+  inf.innerHTML=`📄 خطوط: <b>${lines.length}</b> &nbsp;|&nbsp; 💾 حجم: <b>${bytes} بایت</b> &nbsp;|&nbsp; 📍 آدرس: <b>0x${min.toString(16).toUpperCase()} - 0x${max.toString(16).toUpperCase()}</b>`;
+}
+
+function download(){
+  if(!validated){alert('ابتدا «بررسی صحت» را بزنید');return;}
+  let fn=document.getElementById('filename').value.trim()||'firmware.hex';
+  if(!fn.toLowerCase().endsWith('.hex'))fn+='.hex';
+  const blob=new Blob([parsed],{type:'application/octet-stream'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=fn;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
-</script>
 
+function loadDemo(){
+  document.getElementById('hexInput').value=DEMO_HEX;
+  document.getElementById('filename').value='blink_demo.hex';
+  validate();
+}
+
+function clearAll(){
+  document.getElementById('hexInput').value='';
+  document.getElementById('status').style.display='none';
+  document.getElementById('info').textContent='';
+  document.getElementById('dlBtn').disabled=true;
+  validated=false; parsed='';
+}
+</script>
 </body>
-  </html>
+</html>
