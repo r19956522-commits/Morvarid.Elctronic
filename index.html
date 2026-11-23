@@ -2,51 +2,46 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>سازنده و اعتبارسنج HEX برای Proteus</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سازنده HEX برای پروتئوس</title>
 <style>
   body{font-family:Tahoma,sans-serif;background:#f0f2f5;margin:0;padding:20px}
-  .box{max-width:920px;margin:auto;background:#fff;padding:25px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
-  h1{color:#2c3e50;text-align:center;margin-top:0}
+  .box{max-width:900px;margin:auto;background:#fff;padding:25px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+  h1{color:#2c3e50;text-align:center;margin-top:0;font-size:22px}
   .hint{background:#e8f4fd;padding:14px;border-radius:8px;font-size:13px;line-height:2;border-right:4px solid #3498db;margin-bottom:15px}
-  textarea{width:100%;min-height:260px;padding:12px;font-family:Consolas,monospace;font-size:13px;border:2px solid #ddd;border-radius:8px;direction:ltr;text-align:left;box-sizing:border-box}
+  textarea{width:100%;min-height:220px;padding:12px;font-family:Consolas,monospace;font-size:13px;border:2px solid #ddd;border-radius:8px;direction:ltr;text-align:left;box-sizing:border-box}
   textarea:focus{border-color:#3498db;outline:none}
-  button{padding:12px 20px;border:none;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;transition:.2s;color:#fff}
+  button{padding:12px 20px;border:none;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;transition:.2s;color:#fff;margin-top:10px}
   .b1{background:#e67e22}.b1:hover{background:#d35400}
-  .b2{background:#3498db}.b2:hover{background:#2980b9}
+  .b2{background:#9b59b6}.b2:hover{background:#8e44ad}
   .b3{background:#27ae60}.b3:hover{background:#229954}
-  .b4{background:#95a5a6}.b4:hover{background:#7f8c8d}
-  button:disabled{background:#bdc3c7;cursor:not-allowed}
-  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;}
   #status{margin-top:15px;padding:14px;border-radius:8px;display:none}
   .ok{background:#d4edda;color:#155724;border:1px solid #c3e6cb}
-  .err{background:#f8d7da;color:#721c24;border:1px solid #f5c6cb}
-  #errList{max-height:200px;overflow-y:auto;margin-top:8px;font-family:Consolas,monospace;direction:ltr;text-align:left;font-size:12px}
-  .fname{display:flex;gap:10px;align-items:center;margin-top:15px}
-  .fname input{flex:1;padding:10px;border:2px solid #ddd;border-radius:8px;font-family:Consolas,monospace;direction:ltr}
   .info{font-size:13px;color:#555;margin-top:12px;line-height:2}
 </style>
 </head>
 <body>
 <div class="box">
-  <h1>🔧 سازنده HEX برای Proteus</h1>
+  <h1>🔧 ابزار ساخت و کپی فایل HEX (مخصوص پروتئوس)</h1>
 
   <div class="hint">
-    <strong>روش ۱ — تست سریع Proteus شما:</strong> روی دکمه نارنجی «بارگذاری HEX نمونه» بزنید → دانلود → در Proteus بارگذاری کنید → LED روی PB0 باید چشمک بزند ✅<br>
-    <strong>روش ۲ — برنامه واقعی خودتان:</strong> فایل <code>.hex</code> که CodeVision ساخته را با Notepad باز کنید → اینجا بچسبانید → «بررسی» → «دانلود» ✅
+    <strong>روش کاملاً بدون خطا برای انتقال به کامپیوتر:</strong><br>
+    گوشی‌ها گاهی پسوند فایل‌ها را تغییر می‌دهند. بهترین راه این است:<br>
+    ۱. دکمه <b>«کپی متن HEX»</b> را بزنید.<br>
+    ۲. در کامپیوتر، نرم‌افزار <b>Notepad (نوت‌پد)</b> را باز کنید.<br>
+    ۳. متن را Paste (Ctrl+V) کنید.<br>
+    ۴. از منوی File گزینه <b>Save As</b> را بزنید.<br>
+    ۵. در قسمت Save as type گزینه <b>All Files</b> را انتخاب کنید.<br>
+    ۶. نام فایل را <b>lab.hex</b> بگذارید و ذخیره کنید. (تمام! فایل شما آماده بارگذاری در پروتئوس است)
   </div>
 
-  <textarea id="hexInput" placeholder="اینجا محتوای فایل .hex را بچسبانید..."></textarea>
-
-  <div class="fname">
-    <label style="font-weight:bold">نام فایل:</label>
-    <input type="text" id="filename" value="firmware.hex">
-  </div>
+  <textarea id="hexInput" placeholder="محتوای HEX اینجا قرار می‌گیرد..."></textarea>
 
   <div class="row">
-    <button class="b1" onclick="loadDemo()">📥 بارگذاری HEX نمونه (LED چشمک‌زن)</button>
-    <button class="b2" onclick="validate()">✅ بررسی صحت</button>
-    <button class="b3" id="dlBtn" onclick="download()" disabled>⬇️ دانلود فایل HEX</button>
-    <button class="b4" onclick="clearAll()">🗑️ پاک کردن</button>
+    <button class="b1" onclick="loadDemo()">📥 بارگذاری HEX تستی (LED چشمک‌زن)</button>
+    <button class="b2" id="copyBtn" onclick="copyHex()">📋 کپی متن HEX</button>
+    <button class="b3" id="dlBtn" onclick="downloadHex()">⬇️ دانلود مستقیم فایل</button>
   </div>
 
   <div id="status"></div>
@@ -54,9 +49,7 @@
 </div>
 
 <script>
-/* HEX نمونه: برنامه چشمک‌زن LED روی PB0 برای ATmega32
-   - روشن بودن LED را با چشم می‌بینید (در Proteus: LED + مقاومت به GND)
-   - ساختار: راه‌اندازی SP، PORTB به عنوان خروجی، حلقه SBI/CBI با تاخیر */
+// این همان HEX تستی است که در عکس شما بود (۱۶۵ بایت) - مخصوص ATmega32 برای چشمک زدن LED روی پایه PB0
 const DEMO_HEX = 
 `:1000000008C0000000000000000000000000000028
 :100010000FEF07BBC09A03D0C09801D0FBCF40E4DC
@@ -64,94 +57,57 @@ const DEMO_HEX =
 :02003000089531
 :00000001FF`;
 
-let validated = false, parsed = '';
-
-function clean(t){
-  return t.split(/\r?\n/).map(l=>l.trim()).filter(l=>l.length>0&&l.startsWith(':')).join('\n');
+function loadDemo() {
+  document.getElementById('hexInput').value = DEMO_HEX;
+  showStatus('فایل تستی بارگذاری شد. حالا کپی کنید یا دانلود کنید.', 'ok');
 }
 
-function checkLine(line,idx){
-  const errs=[];
-  if(!line.startsWith(':')){errs.push(`خط ${idx}: باید با : شروع شود`);return errs;}
-  const b=line.substring(1);
-  if(!/^[0-9A-Fa-f]+$/.test(b)){errs.push(`خط ${idx}: کاراکتر غیرمجاز`);return errs;}
-  if(b.length<10||b.length%2){errs.push(`خط ${idx}: طول نامعتبر`);return errs;}
-  const cnt=parseInt(b.substring(0,2),16);
-  const expLen=2+4+2+cnt*2+2;
-  if(b.length!==expLen){errs.push(`خط ${idx}: طول داده با تعداد بایت هماهنگ نیست`);return errs;}
-  let sum=0;
-  for(let i=0;i<b.length;i+=2)sum+=parseInt(b.substring(i,i+2),16);
-  if((sum&0xFF)!==0)errs.push(`خط ${idx}: چک‌سام نامعتبر (فایل خراب یا کپی ناقص)`);
-  return errs;
-}
-
-function validate(){
-  const st=document.getElementById('status');
-  const inf=document.getElementById('info');
-  const btn=document.getElementById('dlBtn');
-  st.style.display='none'; inf.textContent=''; btn.disabled=true; validated=false;
-
-  const cl=clean(document.getElementById('hexInput').value);
-  if(!cl){
-    st.className='err'; st.style.display='block';
-    st.innerHTML='❌ هیچ خط HEX معتبری پیدا نشد.';
+function copyHex() {
+  const text = document.getElementById('hexInput').value.trim();
+  if (!text) {
+    showStatus('❌ ابتدا فایل تستی را بارگذاری کنید یا HEX خود را وارد کنید.', 'err');
     return;
   }
-  const lines=cl.split('\n');
-  let all=[], bytes=0, eof=false, min=Infinity, max=-1;
-
-  lines.forEach((ln,i)=>{
-    const e=checkLine(ln,i+1);
-    all=all.concat(e);
-    if(!e.length){
-      const b=ln.substring(1);
-      const len=parseInt(b.substring(0,2),16);
-      const addr=parseInt(b.substring(2,6),16);
-      const typ=parseInt(b.substring(6,8),16);
-      if(typ===0){bytes+=len; if(addr<min)min=addr; if(addr+len-1>max)max=addr+len-1;}
-      if(typ===1)eof=true;
-    }
+  
+  // کپی کردن به کلیپ بورد
+  navigator.clipboard.writeText(text).then(() => {
+    showStatus('✅ متن HEX کپی شد! حالا در Notepad کامپیوتر Paste کنید و با نام lab.hex ذخیره کنید.', 'ok');
+  }).catch(err => {
+    // روش جایگزین برای مرورگرهای قدیمی
+    document.getElementById('hexInput').select();
+    document.execCommand('copy');
+    showStatus('✅ متن HEX کپی شد! حالا در Notepad کامپیوتر Paste کنید.', 'ok');
   });
+}
 
-  if(!eof)all.push('⚠️ خط پایان (:00000001FF) وجود ندارد — Proteus بدون آن خطا می‌دهد');
-
-  if(all.length){
-    st.className='err'; st.style.display='block';
-    st.innerHTML=`<strong>❌ ${all.length} خطا:</strong><div id="errList">${all.map(e=>'• '+e).join('<br>')}</div>`;
+function downloadHex() {
+  const text = document.getElementById('hexInput').value.trim();
+  if (!text) {
+    showStatus('❌ ابتدا فایل تستی را بارگذاری کنید یا HEX خود را وارد کنید.', 'err');
     return;
   }
 
-  parsed=lines.join('\r\n')+'\r\n';
-  validated=true; btn.disabled=false;
-  st.className='ok'; st.style.display='block';
-  st.innerHTML='✅ <strong>فایل معتبر است — آماده دانلود</strong>';
-  inf.innerHTML=`📄 خطوط: <b>${lines.length}</b> &nbsp;|&nbsp; 💾 حجم: <b>${bytes} بایت</b> &nbsp;|&nbsp; 📍 آدرس: <b>0x${min.toString(16).toUpperCase()} - 0x${max.toString(16).toUpperCase()}</b>`;
-}
-
-function download(){
-  if(!validated){alert('ابتدا «بررسی صحت» را بزنید');return;}
-  let fn=document.getElementById('filename').value.trim()||'firmware.hex';
-  if(!fn.toLowerCase().endsWith('.hex'))fn+='.hex';
-  const blob=new Blob([parsed],{type:'application/octet-stream'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url; a.download=fn;
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  // ایجاد فایل با خطوط استاندارد ویندوز (CRLF) برای جلوگیری از خطای پروتئوس
+  const standardText = text.replace(/\r?\n/g, '\r\n') + '\r\n';
+  
+  const blob = new Blob([standardText], { type: 'application/octet-stream' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'lab.hex'; // نام پیش‌فرض دقیقا مثل فایل سالم شما
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
   URL.revokeObjectURL(url);
+  
+  showStatus('✅ فایل دانلود شد. (توجه: اگر در گوشی باز شد، حتما آن را به کامپیوتر منتقل کنید و در پروتئوس لود کنید)', 'ok');
 }
 
-function loadDemo(){
-  document.getElementById('hexInput').value=DEMO_HEX;
-  document.getElementById('filename').value='blink_demo.hex';
-  validate();
-}
-
-function clearAll(){
-  document.getElementById('hexInput').value='';
-  document.getElementById('status').style.display='none';
-  document.getElementById('info').textContent='';
-  document.getElementById('dlBtn').disabled=true;
-  validated=false; parsed='';
+function showStatus(msg, type) {
+  const st = document.getElementById('status');
+  st.className = type;
+  st.style.display = 'block';
+  st.innerHTML = msg;
 }
 </script>
 </body>
