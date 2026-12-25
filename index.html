@@ -1,114 +1,422 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سازنده HEX برای پروتئوس</title>
-<style>
-  body{font-family:Tahoma,sans-serif;background:#f0f2f5;margin:0;padding:20px}
-  .box{max-width:900px;margin:auto;background:#fff;padding:25px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
-  h1{color:#2c3e50;text-align:center;margin-top:0;font-size:22px}
-  .hint{background:#e8f4fd;padding:14px;border-radius:8px;font-size:13px;line-height:2;border-right:4px solid #3498db;margin-bottom:15px}
-  textarea{width:100%;min-height:220px;padding:12px;font-family:Consolas,monospace;font-size:13px;border:2px solid #ddd;border-radius:8px;direction:ltr;text-align:left;box-sizing:border-box}
-  textarea:focus{border-color:#3498db;outline:none}
-  button{padding:12px 20px;border:none;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;transition:.2s;color:#fff;margin-top:10px}
-  .b1{background:#e67e22}.b1:hover{background:#d35400}
-  .b2{background:#9b59b6}.b2:hover{background:#8e44ad}
-  .b3{background:#27ae60}.b3:hover{background:#229954}
-  .row{display:flex;gap:10px;flex-wrap:wrap;}
-  #status{margin-top:15px;padding:14px;border-radius:8px;display:none}
-  .ok{background:#d4edda;color:#155724;border:1px solid #c3e6cb}
-  .info{font-size:13px;color:#555;margin-top:12px;line-height:2}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>تمرین درس سیستم دیجیتال 2 - محمدرسول یزدیان</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 12px 40px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .info-bar {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 16px 24px;
+            margin-bottom: 20px;
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-item {
+            font-size: 15px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .info-item span {
+            color: #004099;
+            font-weight: 800;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 12px;
+            padding: 14px 26px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0047ab, #0066cc);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #003580, #0047ab);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #0047ab;
+            border: 2px solid #0047ab;
+        }
+
+        .btn-secondary:hover {
+            background: #eef6ff;
+        }
+
+        .canvas-wrapper {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 1350px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+        }
+
+        svg#diagram-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #0f172a;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 9999;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            text-align: center;
+            max-width: 90%;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px 8px 30px;
+            }
+            .info-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 14px 16px;
+                gap: 8px;
+            }
+            .btn {
+                width: 100%;
+                padding: 15px 20px;
+                font-size: 15px;
+            }
+            .canvas-wrapper {
+                padding: 6px;
+            }
+        }
+    </style>
 </head>
 <body>
-<div class="box">
-  <h1>🔧 ابزار ساخت و کپی فایل HEX (مخصوص پروتئوس)</h1>
 
-  <div class="hint">
-    <strong>روش کاملاً بدون خطا برای انتقال به کامپیوتر:</strong><br>
-    گوشی‌ها گاهی پسوند فایل‌ها را تغییر می‌دهند. بهترین راه این است:<br>
-    ۱. دکمه <b>«کپی متن HEX»</b> را بزنید.<br>
-    ۲. در کامپیوتر، نرم‌افزار <b>Notepad (نوت‌پد)</b> را باز کنید.<br>
-    ۳. متن را Paste (Ctrl+V) کنید.<br>
-    ۴. از منوی File گزینه <b>Save As</b> را بزنید.<br>
-    ۵. در قسمت Save as type گزینه <b>All Files</b> را انتخاب کنید.<br>
-    ۶. نام فایل را <b>lab.hex</b> بگذارید و ذخیره کنید. (تمام! فایل شما آماده بارگذاری در پروتئوس است)
-  </div>
+<div class="container">
+    <!-- نوار اطلاعات دانشجو و عنوان تمرین -->
+    <div class="info-bar">
+        <div class="info-item">عنوان: <span>تمرین درس سیستم دیجیتال 2</span></div>
+        <div class="info-item">نام: <span>محمدرسول یزدیان</span></div>
+        <div class="info-item">شماره دانشجویی: <span>4032221073</span></div>
+    </div>
 
-  <textarea id="hexInput" placeholder="محتوای HEX اینجا قرار می‌گیرد..."></textarea>
+    <!-- دکمه‌های دانلود -->
+    <div class="actions">
+        <button class="btn btn-primary" onclick="downloadHighResPNG()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            دانلود مستقیم عکس با کیفیت بالا (PNG)
+        </button>
+    </div>
 
-  <div class="row">
-    <button class="b1" onclick="loadDemo()">📥 بارگذاری HEX تستی (LED چشمک‌زن)</button>
-    <button class="b2" id="copyBtn" onclick="copyHex()">📋 کپی متن HEX</button>
-    <button class="b3" id="dlBtn" onclick="downloadHex()">⬇️ دانلود مستقیم فایل</button>
-  </div>
+    <!-- بخش نمایش تصویر SVG -->
+    <div class="canvas-wrapper">
+        <svg id="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+            <!-- پس‌زمینه سفید -->
+            <rect width="1600" height="1200" fill="#ffffff" />
 
-  <div id="status"></div>
-  <div id="info" class="info"></div>
+            <!-- کادر و حاشیه بیرونی -->
+            <rect x="18" y="18" width="1564" height="1164" rx="20" fill="#ffffff" stroke="#c7dcff" stroke-width="3.5" />
+
+            <!-- ==================== سربرگ اطلاعات ==================== -->
+            <g font-family="Tahoma, 'Segoe UI', Arial, sans-serif" font-weight="bold" fill="#0f294d">
+                <!-- عنوان تمرین (سمت راست) -->
+                <text x="1300" y="78" text-anchor="middle" direction="rtl" font-size="31" fill="#003d99">
+                    تمرین درس سیستم دیجیتال 2
+                </text>
+
+                <!-- نام دانشجو (وسط) -->
+                <text x="800" y="78" text-anchor="middle" direction="rtl" font-size="30" fill="#111827">
+                    نام: محمدرسول یزدیان
+                </text>
+
+                <!-- شماره دانشجویی (سمت چپ) -->
+                <text x="280" y="78" text-anchor="middle" direction="ltr" font-size="29" fill="#111827">
+                    <tspan font-family="Tahoma, Arial, sans-serif" direction="rtl">شماره دانشجویی: </tspan>
+                    <tspan font-family="'Times New Roman', Times, serif" font-size="32" font-weight="bold">4032221073</tspan>
+                </text>
+
+                <!-- خط جداکننده سربرگ -->
+                <line x1="48" y1="108" x2="1552" y2="108" stroke="#99c2ff" stroke-width="2.5" />
+            </g>
+
+            <!-- ==================== بخش اصلی دیاگرام ==================== -->
+            <g transform="translate(32, 135)">
+
+                <!-- 1. باکس فلش پروگرام (چپ بالا) -->
+                <rect x="22" y="32" width="328" height="232" rx="30" fill="#b9dcff" stroke="#003e99" stroke-width="6.5" />
+                <g font-family="'Times New Roman', Times, Georgia, serif" font-weight="bold" font-size="52" fill="#080808" text-anchor="middle">
+                    <text x="186" y="115">32 KB Flash</text>
+                    <text x="186" y="175">Program</text>
+                    <text x="186" y="235">Memory</text>
+                </g>
+
+                <!-- فلش دوطرفه بین Flash و General Purpose Reg -->
+                <path d="M 354 148 
+                         L 392 102 
+                         L 392 130 
+                         L 508 130 
+                         L 508 102 
+                         L 546 148 
+                         L 508 194 
+                         L 508 166 
+                         L 392 166 
+                         L 392 194 Z" 
+                      fill="#72b0ff" stroke="#003e99" stroke-width="6.5" stroke-linejoin="round" />
+
+                <!-- نوشته‌های SPM و LPM -->
+                <text x="448" y="86" text-anchor="middle" font-family="'Times New Roman', Times, Georgia, serif" font-weight="bold" font-size="43" fill="#080808">SPM</text>
+                <text x="448" y="238" text-anchor="middle" font-family="'Times New Roman', Times, Georgia, serif" font-weight="bold" font-size="43" fill="#080808">LPM</text>
+
+                <!-- 2. باکس رجیسترهای عمومی (وسط بالا) -->
+                <rect x="552" y="68" width="385" height="208" rx="30" fill="#b9dcff" stroke="#003e99" stroke-width="6.5" />
+                <g font-family="'Times New Roman', Times, Georgia, serif" font-weight="bold" font-size="55" fill="#080808" text-anchor="middle">
+                    <text x="744.5" y="152">32 General</text>
+                    <text x="744.5" y="222">Purpose Reg.</text>
+                </g>
+
+                <!-- فلش دوطرفه بین General Purpose Reg و SRAM -->
+                <path d="M 942 148 
+                         L 982 102 
+                         L 982 130 
+                         L 1184 130 
+                         L 1184 102 
+                         L 1224 148 
+                         L 1184 194 
+                         L 1184 166 
+                         L 982 166 
+                         L 982 194 Z" 
+                      fill="#72b0ff" stroke="#003e99" stroke-width="6.5" stroke-linejoin="round" />
+
+                <!-- نوشته‌های STS, ST, PUSH و LDS, LD, POP -->
+                <text x="1068" y="84" text-anchor="middle" font-family="'Times New Roman', Times, Georgia, serif" font-weight="bold" font-size="43" fill="#080808">STS, ST, PUSH</text>
+                <text x="1068" y="238" text-anchor="middle" font-family="'Times New Roman', Times, Georgia, serif" font-weight="bold" font-size="43" fill="#080808">LDS, LD, POP</text>
+
+                <!-- 3. باکس SRAM (راست بالا) -->
+                <rect x="1226" y="36" width="286" height="226" rx="30" fill="#b9dcff" stroke="#003e99" stroke-width="6.5" />
+                <text x="1369" y="166" text-anchor="middle" font-family="'Times New Roman', Times, Georgia, serif" font-weight="bold" font-size="51" fill="#080808">2 KB SRAM</text>
+
+                <!-- فلش عمودی بین General Purpose Reg و 64 I/O Reg -->
+                <path d="M 730 282 
+                         L 774 318 
+                         L 747 318 
+                         L 747 408 
+                         L 774 408 
+                         L 730 444 
+                         L 686 408 
+                         L 713 408 
+                         L 713 318 
+                         L 686 318 Z" 
+                      fill="#72b0ff" stroke="#003e99" stroke-width="6.5" stroke-linejoin="round" />
+
+                <!-- نوشته IN , OUT -->
+                <text x="804" y="378" text-anchor="middle" font-family="'Times New Roman', Times, Georgia, serif" font-weight="bold" font-size="46" fill="#080808">IN , OUT</text>
+
+                <!-- 4. باکس 64 I/O Reg (وسط) -->
+                <rect x="438" y="450" width="632" height="146" rx="28" fill="#b9dcff" stroke="#003e99" stroke-width="6.5" />
+                <g font-family="'Times New Roman', Times, Georgia, serif" font-weight="bold" fill="#080808" text-anchor="middle">
+                    <text x="754" y="512" font-size="54">64 I/O Reg.</text>
+                    <text x="754" y="570" font-size="43">(EECR, EEDR, EEARL, EARH)</text>
+                </g>
+
+                <!-- فلش عمودی بین 64 I/O Reg و EEPROM -->
+                <path d="M 748 602 
+                         L 792 638 
+                         L 765 638 
+                         L 765 752 
+                         L 792 752 
+                         L 748 788 
+                         L 704 752 
+                         L 731 752 
+                         L 731 638 
+                         L 704 638 Z" 
+                      fill="#72b0ff" stroke="#003e99" stroke-width="6.5" stroke-linejoin="round" />
+
+                <!-- 5. باکس خط‌چین سمت چپ: EERE (Read) -->
+                <rect x="450" y="614" width="224" height="132" rx="24" fill="#e3f0ff" stroke="#003e99" stroke-width="4.5" stroke-dasharray="12, 8" />
+                <g font-family="'Times New Roman', Times, Georgia, serif" font-weight="bold" fill="#080808" text-anchor="middle">
+                    <text x="562" y="670" font-size="43">EERE</text>
+                    <text x="562" y="726" font-size="40">(Read)</text>
+                </g>
+
+                <!-- 6. باکس خط‌چین سمت راست: EEWE (Write) -->
+                <rect x="844" y="614" width="218" height="132" rx="24" fill="#e3f0ff" stroke="#003e99" stroke-width="4.5" stroke-dasharray="12, 8" />
+                <g font-family="'Times New Roman', Times, Georgia, serif" font-weight="bold" fill="#080808" text-anchor="middle">
+                    <text x="953" y="670" font-size="43">EEWE</text>
+                    <text x="953" y="726" font-size="40">(Write)</text>
+                </g>
+
+                <!-- 7. باکس EEPROM (پایین) -->
+                <rect x="408" y="796" width="696" height="166" rx="30" fill="#d8f8c6" stroke="#195e15" stroke-width="6.5" />
+                <g font-family="'Times New Roman', Times, Georgia, serif" font-weight="bold" fill="#080808" text-anchor="middle">
+                    <text x="756" y="866" font-size="58">1 KB EEPROM</text>
+                    <text x="756" y="930" font-size="48">(Non-volatile Memory)</text>
+                </g>
+
+            </g>
+        </svg>
+    </div>
 </div>
 
+<!-- پیام وضعیت -->
+<div id="toast" class="toast"></div>
+
 <script>
-// این همان HEX تستی است که در عکس شما بود (۱۶۵ بایت) - مخصوص ATmega32 برای چشمک زدن LED روی پایه PB0
-const DEMO_HEX = 
-`:1000000008C0000000000000000000000000000028
-:100010000FEF07BBC09A03D0C09801D0FBCF40E4DC
-:100020005FEF6FEF6A95F1F75A95E9F74A9581F717
-:02003000089531
-:00000001FF`;
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3500);
+    }
 
-function loadDemo() {
-  document.getElementById('hexInput').value = DEMO_HEX;
-  showStatus('فایل تستی بارگذاری شد. حالا کپی کنید یا دانلود کنید.', 'ok');
-}
+    function downloadHighResPNG() {
+        try {
+            const svgElement = document.getElementById('diagram-svg');
+            const serializer = new XMLSerializer();
+            let svgString = serializer.serializeToString(svgElement);
 
-function copyHex() {
-  const text = document.getElementById('hexInput').value.trim();
-  if (!text) {
-    showStatus('❌ ابتدا فایل تستی را بارگذاری کنید یا HEX خود را وارد کنید.', 'err');
-    return;
-  }
-  
-  // کپی کردن به کلیپ بورد
-  navigator.clipboard.writeText(text).then(() => {
-    showStatus('✅ متن HEX کپی شد! حالا در Notepad کامپیوتر Paste کنید و با نام lab.hex ذخیره کنید.', 'ok');
-  }).catch(err => {
-    // روش جایگزین برای مرورگرهای قدیمی
-    document.getElementById('hexInput').select();
-    document.execCommand('copy');
-    showStatus('✅ متن HEX کپی شد! حالا در Notepad کامپیوتر Paste کنید.', 'ok');
-  });
-}
+            // اطمینان از وجود namespaces استاندارد برای رندر در موبایل
+            if (!svgString.includes('xmlns="http://www.w3.org/2000/svg"')) {
+                svgString = svgString.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+            }
 
-function downloadHex() {
-  const text = document.getElementById('hexInput').value.trim();
-  if (!text) {
-    showStatus('❌ ابتدا فایل تستی را بارگذاری کنید یا HEX خود را وارد کنید.', 'err');
-    return;
-  }
+            const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(svgBlob);
 
-  // ایجاد فایل با خطوط استاندارد ویندوز (CRLF) برای جلوگیری از خطای پروتئوس
-  const standardText = text.replace(/\r?\n/g, '\r\n') + '\r\n';
-  
-  const blob = new Blob([standardText], { type: 'application/octet-stream' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'lab.hex'; // نام پیش‌فرض دقیقا مثل فایل سالم شما
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-  
-  showStatus('✅ فایل دانلود شد. (توجه: اگر در گوشی باز شد، حتما آن را به کامپیوتر منتقل کنید و در پروتئوس لود کنید)', 'ok');
-}
+            const img = new Image();
+            img.onload = function () {
+                // کیفیت فوق‌العاده بالا (ضریب 2.5 برابر => 4000x3000 پیکسل)
+                const scale = 2.5;
+                const width = 1600 * scale;
+                const height = 1200 * scale;
 
-function showStatus(msg, type) {
-  const st = document.getElementById('status');
-  st.className = type;
-  st.style.display = 'block';
-  st.innerHTML = msg;
-}
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+
+                // پس‌زمینه کاملاً سفید
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, width, height);
+
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+                ctx.drawImage(img, 0, 0, width, height);
+
+                URL.revokeObjectURL(url);
+
+                const fileName = 'Digital_System2_MohammadRasoul_Yazdian_4032221073.png';
+                const dataUrl = canvas.toDataURL('image/png', 1.0);
+
+                // ایجاد لینک دانلود
+                const link = document.createElement('a');
+                link.href = dataUrl;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                showToast('عکس با کیفیت بالا آماده و دانلود شد ✅');
+            };
+
+            img.onerror = function () {
+                URL.revokeObjectURL(url);
+                showToast('خطا در ساخت تصویر. لطفاً دوباره تلاش کنید.');
+            };
+
+            img.src = url;
+        } catch (err) {
+            console.error(err);
+            showToast('خطا در دانلود تصویر.');
+        }
+    }
 </script>
+
 </body>
 </html>
